@@ -44,13 +44,13 @@ export default function Error({
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={reset}
-            className="inline-flex items-center gap-2 bg-acid px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-carbon transition-transform duration-200 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 bg-acid px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-carbon shadow-[3px_3px_0_0_#ece9de] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_#ece9de]"
           >
             <RotateCcw className="h-3.5 w-3.5" /> try again
           </button>
           <Link
             href="/"
-            className="border border-line px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:border-acid hover:text-acid"
+            className="border border-line px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542]"
           >
             back home
           </Link>
