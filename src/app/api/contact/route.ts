@@ -19,8 +19,16 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const buckets = new Map<string, { count: number; reset: number }>();
 
+function pruneBuckets(now: number) {
+  if (buckets.size < 500) return;
+  for (const [ip, bucket] of buckets) {
+    if (now > bucket.reset) buckets.delete(ip);
+  }
+}
+
 function rateLimited(ip: string) {
   const now = Date.now();
+  pruneBuckets(now);
   const bucket = buckets.get(ip);
 
   if (!bucket || now > bucket.reset) {
