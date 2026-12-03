@@ -55,7 +55,10 @@ export function Footer() {
           <span className="text-acid">↑</span> back to top
         </a>
         </div>
-        <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-line px-5 pt-4 font-mono text-[0.65rem] uppercase tracking-wider sm:justify-between sm:px-8 lg:px-14">
+        <nav
+          aria-label="Footer"
+          className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-line px-5 pt-4 font-mono text-[0.65rem] uppercase tracking-wider sm:justify-between sm:px-8 lg:px-14"
+        >
           <Link href="/cv" className="transition-colors hover:text-acid">
             résumé
           </Link>
@@ -108,7 +111,7 @@ export function Footer() {
           >
             {profile.email}
           </a>
-        </div>
+        </nav>
       </div>
 
       <div className="mx-auto mt-8 flex max-w-6xl items-center justify-center gap-4 px-5 sm:px-8 lg:px-14">

@@ -77,7 +77,17 @@ export const metadata: Metadata = {
     images: ["/twitter-image"],
     creator: "@Sushantmg",
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: "/icon.svg",
     apple: "/icons/icon-192.png",
