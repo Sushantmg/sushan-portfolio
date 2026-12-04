@@ -118,6 +118,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full bg-[#10120f] text-[#ECE9DE]">
+        <noscript>
+          <div className="border-b border-line bg-carbon-2 px-4 py-2 text-center font-mono text-xs text-muted">
+            JavaScript is disabled. Core content is available, but animations and interactive features are limited.
+          </div>
+        </noscript>
         {children}
       </body>
     </html>
