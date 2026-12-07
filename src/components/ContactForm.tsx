@@ -185,7 +185,9 @@ export function ContactForm() {
       <div className="mt-3 flex items-center justify-between gap-3">
         <span
           id="cn-status"
+          role="status"
           aria-live="polite"
+          aria-atomic="true"
           className={`font-mono text-[0.65rem] ${status === "error" ? "text-vermilion" : status === "sent" ? "text-acid" : "text-muted"}`}
         >
           {status === "sending"

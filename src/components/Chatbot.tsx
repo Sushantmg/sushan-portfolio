@@ -687,7 +687,7 @@ export function Chatbot() {
                 value={input}
                 onChange={onComposerChange}
                 onKeyDown={onComposerKey}
-                placeholder={listening ? "listening…" : "ask about  sushan…"}
+                placeholder={listening ? "listening…" : "ask about Sushan…"}
                 aria-label="Chat message"
                 className="max-h-28 w-full resize-none bg-transparent py-1.5 font-mono text-sm leading-snug text-ink placeholder:text-muted focus:outline-none"
               />

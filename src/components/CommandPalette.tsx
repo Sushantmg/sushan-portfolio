@@ -211,7 +211,7 @@ className="w-full max-w-lg overflow-hidden border border-line bg-carbon-2 shadow
                   setQuery(e.target.value);
                   setIndex(0);
                 }}
-                placeholder="navigate or ask sushan…"
+                placeholder="navigate or ask Sushan…"
                 className="w-full bg-transparent font-mono text-sm text-ink placeholder:text-muted focus:outline-none"
                 aria-label="Command palette"
                 role="combobox"
