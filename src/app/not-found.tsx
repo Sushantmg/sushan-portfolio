@@ -4,6 +4,7 @@ import { Kamon } from "@/components/Kamon";
 
 export const metadata: Metadata = {
   title: "Not found",
+  description: "The page you were looking for could not be found.",
   robots: { index: false, follow: false },
 };
 

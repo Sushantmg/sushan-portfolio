@@ -23,6 +23,7 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <button
+      type="button"
       onClick={copy}
       aria-label="Copy email address"
       title={copied ? "Copied!" : "Copy email"}
