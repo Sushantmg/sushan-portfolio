@@ -73,7 +73,7 @@ export function Journal() {
                     <h3 className="font-display text-xl font-semibold text-ink transition-colors duration-300 group-hover:text-acid sm:text-2xl">
                       <Link
                         href={`/journal/${noteSlug(note.title)}`}
-                        className="inline-flex items-start gap-2"
+                        className="link-underline inline-flex items-start gap-2"
                       >
                         {note.title}
                         <ArrowUpRight

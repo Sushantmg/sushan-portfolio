@@ -146,7 +146,9 @@ export function SectionHeading({
       <div className="relative z-10">
         <Reveal>
           <div className="mb-5 flex items-center gap-3">
-            <span className="kanji label text-acid">{kanji}</span>
+            <span className="kanji label border border-acid/40 bg-carbon-2 px-2 py-1 text-acid shadow-[2px_2px_0_0_rgba(199,245,66,0.35)]">
+              {kanji}
+            </span>
             <span className="font-mono text-[0.6rem] text-acid/60">
               {reading}
             </span>
@@ -154,7 +156,10 @@ export function SectionHeading({
               /{index}
             </span>
             <span className="label text-muted">{eyebrow}</span>
-            <span className="h-px flex-1 bg-line" />
+            <span
+              aria-hidden
+              className="h-px flex-1 bg-gradient-to-r from-line via-acid/40 to-transparent"
+            />
             <span aria-hidden className="kanji text-[0.7rem] text-vermilion">
               ◯
             </span>
@@ -162,7 +167,7 @@ export function SectionHeading({
           </div>
         </Reveal>
         <Reveal delay={0.08}>
-          <h2 className="font-display max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
+          <h2 className="font-display max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
             {title}
           </h2>
         </Reveal>

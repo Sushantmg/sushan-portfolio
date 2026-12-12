@@ -164,6 +164,16 @@ export default function Home() {
         }}
       />
       <SmoothScroll />
+      {/* Ambient aurora: soft acid/vermilion glows that give the flat
+          carbon background depth without moving content. */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed -top-40 left-1/4 z-0 h-[28rem] w-[28rem] rounded-full bg-acid/[0.07] blur-[130px]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none fixed bottom-0 right-0 z-0 h-[24rem] w-[24rem] rounded-full bg-vermilion/[0.05] blur-[140px]"
+      />
       <div aria-hidden className="seigaiha fixed inset-0 z-0 opacity-[0.045]" />
       <div
         aria-hidden

@@ -27,6 +27,22 @@ export function Contact() {
             />
 
             <Reveal>
+              <div className="mb-8 flex max-w-md items-center gap-3 border border-acid/40 bg-carbon p-4 shadow-[4px_4px_0_0_rgba(199,245,66,0.25)]">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-acid opacity-60" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-acid" />
+                </span>
+                <p className="font-mono text-xs leading-relaxed text-muted">
+                  <span className="text-acid">available now</span> — internships,
+                  freelance &amp; collabs. usually replies within 24h.
+                </p>
+                <span className="kanji ml-auto hidden shrink-0 text-vermilion sm:block">
+                  連絡
+                </span>
+              </div>
+            </Reveal>
+
+            <Reveal>
               <span className="flex flex-wrap items-center gap-2">
                 <a
                   href={`mailto:${profile.email}`}
@@ -91,7 +107,7 @@ export function Contact() {
                       className="group relative flex flex-col items-center justify-center gap-3 overflow-hidden bg-carbon p-5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-carbon-2 hover:shadow-[inset_0_-2px_0_0_#c7f542]"
                     >
                       <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-acid/0 transition-colors duration-300 group-hover:bg-acid/40" />
-                      <link.icon className="h-6 w-6 text-muted transition-colors duration-300 group-hover:text-acid" />
+                      <link.icon className="h-6 w-6 text-muted transition-all duration-300 group-hover:scale-110 group-hover:text-acid" />
                       <span className="label text-muted transition-colors duration-300 group-hover:text-ink">
                         {link.label}
                       </span>

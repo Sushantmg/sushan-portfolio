@@ -59,16 +59,16 @@ export function Footer() {
           aria-label="Footer"
           className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-line px-5 pt-4 font-mono text-[0.65rem] uppercase tracking-wider sm:justify-between sm:px-8 lg:px-14"
         >
-          <Link href="/cv" className="transition-colors hover:text-acid">
+          <Link href="/cv" className="link-underline transition-colors hover:text-acid">
             résumé
           </Link>
-          <Link href="/journal" className="transition-colors hover:text-acid">
+          <Link href="/journal" className="link-underline transition-colors hover:text-acid">
             journal
           </Link>
           <a
             href="/feed.xml"
             type="application/rss+xml"
-            className="transition-colors hover:text-acid"
+            className="link-underline transition-colors hover:text-acid"
           >
             rss
           </a>
@@ -77,7 +77,7 @@ export function Footer() {
             target="_blank"
             rel="me noopener noreferrer"
             aria-label="View site source on GitHub (opens in a new tab)"
-            className="transition-colors hover:text-acid"
+            className="link-underline transition-colors hover:text-acid"
           >
             source
           </a>
@@ -86,7 +86,7 @@ export function Footer() {
             target="_blank"
             rel="me noopener noreferrer"
             aria-label="Sushan Tamang on GitHub (opens in a new tab)"
-            className="transition-colors hover:text-acid"
+            className="link-underline transition-colors hover:text-acid"
           >
             github
           </a>
@@ -95,26 +95,32 @@ export function Footer() {
             target="_blank"
             rel="me noopener noreferrer"
             aria-label="Sushan Tamang on LinkedIn (opens in a new tab)"
-            className="transition-colors hover:text-acid"
+            className="link-underline transition-colors hover:text-acid"
           >
             linkedin
           </a>
           <a
             href="/sitemap.xml"
-            className="transition-colors hover:text-acid"
+            className="link-underline transition-colors hover:text-acid"
           >
             sitemap
           </a>
           <a
             href={`mailto:${profile.email}`}
-            className="transition-colors hover:text-acid"
+            className="link-underline transition-colors hover:text-acid"
           >
             {profile.email}
           </a>
         </nav>
       </div>
 
-      <div className="mx-auto mt-8 flex max-w-6xl items-center justify-center gap-4 px-5 sm:px-8 lg:px-14">
+      <div aria-hidden className="mt-10 overflow-hidden px-2">
+        <p className="footer-wordmark text-center text-[19vw] lg:text-[15rem]">
+          SUSHAN
+        </p>
+      </div>
+
+      <div className="mx-auto mt-2 flex max-w-6xl items-center justify-center gap-4 px-5 pb-2 sm:px-8 lg:px-14">
         <span className="h-px w-20 bg-line sm:w-40" />
         <Kamon className="h-6 w-6 text-acid/60" />
         <span className="hanko inline-grid h-6 w-6 rotate-[-4deg] text-[0.65rem]">

@@ -49,7 +49,7 @@ export function MobileDock() {
       className="fixed bottom-5 left-1/2 z-50 lg:hidden"
       aria-label="Quick navigation"
     >
-      <div className="flex items-center gap-1 border border-line bg-carbon-2/95 p-1.5 shadow-[4px_4px_0_0_#c7f5421a] backdrop-blur">
+      <div className="flex items-center gap-1 border border-line bg-carbon-2/95 p-1.5 shadow-[4px_4px_0_0_rgba(199,245,66,0.28)] backdrop-blur">
         {items.map((item) => {
           const isActive = active === item.href.slice(1);
           return (

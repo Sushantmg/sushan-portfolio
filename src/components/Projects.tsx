@@ -125,7 +125,15 @@ export function Projects() {
           description="Production platforms and experiments across AI, e-commerce, and infrastructure."
         />
 
-        <div className="mb-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by tag">
+        <div className="mb-8 border border-line bg-carbon p-4 shadow-[4px_4px_0_0_rgba(199,245,66,0.18)]">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="label text-muted">/ filter by tag</p>
+            <p aria-live="polite" className="font-mono text-[0.68rem] text-muted">
+              showing <span className="text-acid">{visible.length}</span> of{" "}
+              {projects.length} builds{tag ? ` tagged “${tag}”` : ""}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by tag">
           <button
             onClick={() => setTag(null)}
             aria-pressed={tag === null}
@@ -151,11 +159,8 @@ export function Projects() {
               {t.toLowerCase()} · {count}
             </button>
           ))}
+          </div>
         </div>
-        <p aria-live="polite" className="mb-6 font-mono text-[0.68rem] text-muted">
-          showing {visible.length} of {projects.length} builds
-          {tag ? ` tagged “${tag}”` : ""}
-        </p>
 
         <StaggerGroup
           key={tag ?? "all"}
@@ -169,7 +174,7 @@ export function Projects() {
                 <button
                   type="button"
                   onClick={() => open(project)}
-                  className="shine group relative flex h-full w-full cursor-pointer flex-col border border-line bg-carbon text-left transition-all duration-300 hover:-translate-y-1 hover:hard-shadow-sm hover:border-transparent"
+                  className="shine group relative flex h-full w-full cursor-pointer flex-col border border-line bg-carbon text-left transition-all duration-300 hover:-translate-y-1 hover:border-acid/60 hover:shadow-[6px_6px_0_0_#c7f542]"
                 >
                   <span className="pointer-events-none absolute right-0 top-0 h-0 w-0 border-l-[16px] border-t-[16px] border-l-transparent border-t-vermilion/90 transition-colors duration-300 group-hover:border-t-vermilion" />
                   <div className={`h-1.5 ${accents[project.accent] ?? "bg-acid"} opacity-70 transition-opacity duration-300 group-hover:opacity-100`} />
@@ -180,15 +185,15 @@ export function Projects() {
                           0{i + 1}
                         </span>
                         {"featured" in project && project.featured && (
-                          <span className="kanji rotate-[-2deg] border border-vermilion/60 px-1.5 py-0.5 text-[0.6rem] text-vermilion">
-                            注目
+                          <span className="kanji rotate-[-2deg] border border-vermilion/60 bg-vermilion/10 px-1.5 py-0.5 text-[0.6rem] text-vermilion">
+                            注目 featured
                           </span>
                         )}
                       </span>
                       <ArrowUpRight className="h-4 w-4 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-acid" />
                     </div>
 
-                    <h3 className="font-display mt-4 text-2xl font-semibold text-ink">
+                    <h3 className="font-display mt-4 text-2xl font-semibold text-ink transition-colors duration-300 group-hover:text-acid">
                       {project.name}
                     </h3>
                     <p className="label mt-1 text-muted">{project.tagline}</p>
@@ -196,11 +201,11 @@ export function Projects() {
                       {project.description}
                     </p>
 
-                    <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-4">
+                    <div className="mt-6 flex flex-wrap gap-1.5 border-t border-line pt-4">
                       {project.tags.map((t) => (
                         <span
                           key={t}
-                          className="font-mono text-[0.65rem] uppercase tracking-wider text-muted transition-colors duration-300 group-hover:text-acid"
+                          className="border border-line bg-carbon-2 px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-wider text-muted transition-all duration-300 group-hover:border-acid/40 group-hover:text-acid"
                         >
                           {t}
                         </span>
@@ -240,8 +245,9 @@ export function Projects() {
                             github
                           </a>
                         ) : null}
-                        <span className="transition-colors duration-300 group-hover:text-ink">
-                          case
+                        <span className="inline-flex items-center gap-1 border border-line px-2 py-1 transition-all duration-300 group-hover:border-acid group-hover:bg-acid group-hover:font-bold group-hover:text-carbon">
+                          view case
+                          <ArrowUpRight className="h-3 w-3" aria-hidden />
                         </span>
                       </div>
                     </div>

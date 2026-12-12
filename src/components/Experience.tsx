@@ -29,7 +29,7 @@ export function Experience() {
                   0{i + 1}
                 </div>
                 <div className="sm:col-span-5 sm:pt-1.5">
-                  <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">
+                  <h3 className="font-display text-xl font-semibold text-ink transition-colors duration-300 group-hover:text-acid sm:text-2xl">
                     {item.company}
                   </h3>
                   <p className="label mt-1 text-muted">{item.role}</p>

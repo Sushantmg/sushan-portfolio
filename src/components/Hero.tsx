@@ -53,7 +53,10 @@ function TerminalCard() {
           <span className="h-2.5 w-2.5 rounded-full bg-acid" />
         </div>
         <span className="label text-muted">sushan@dev: ~/portfolio</span>
-        <span className="label text-muted">zsh</span>
+        <span className="label flex items-center gap-1.5 text-muted">
+          <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-acid" />
+          zsh
+        </span>
       </div>
       <div className="min-h-[148px] px-4 py-4 font-mono text-sm leading-8">
         <p className="text-muted">
@@ -153,6 +156,10 @@ export function Hero() {
         <div
           aria-hidden
           className="pointer-events-none absolute -top-16 -left-24 h-80 w-80 rounded-full bg-acid/10 blur-[110px]"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-vermilion/[0.09] blur-[110px]"
         />
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
@@ -273,16 +280,17 @@ export function Hero() {
             </Magnetic>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 border border-line bg-carbon-2 px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[4px_4px_0_0_#c7f542]"
+                className="group inline-flex items-center gap-2 border border-line bg-carbon-2 px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[4px_4px_0_0_#c7f542] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
               >
                 Get in touch
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <Link
                 href="/cv"
-                className="inline-flex items-center gap-2 border border-line bg-carbon-2 px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[4px_4px_0_0_#c7f542]"
+                className="group inline-flex items-center gap-2 border border-line bg-carbon-2 px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[4px_4px_0_0_#c7f542] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
               >
                 Résumé
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
               <div className="ml-1 hidden items-center gap-3 sm:flex">
                 <a
@@ -291,7 +299,7 @@ export function Hero() {
                   rel="noopener noreferrer"
                   aria-label="GitHub (opens in a new tab)"
                   title="GitHub — opens in a new tab"
-                  className="grid h-11 w-11 place-items-center border border-line text-muted transition-colors hover:border-acid hover:text-acid"
+                  className="grid h-11 w-11 place-items-center border border-line text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542]"
                 >
                   <GitHubIcon className="h-4 w-4" />
                 </a>
@@ -301,7 +309,7 @@ export function Hero() {
                   rel="noopener noreferrer"
                   aria-label="LinkedIn (opens in a new tab)"
                   title="LinkedIn — opens in a new tab"
-                  className="grid h-11 w-11 place-items-center border border-line text-muted transition-colors hover:border-acid hover:text-acid"
+                  className="grid h-11 w-11 place-items-center border border-line text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542]"
                 >
                   <LinkedInIcon className="h-4 w-4" />
                 </a>
@@ -350,7 +358,25 @@ export function Hero() {
             transition={{ delay: 0.9, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <div className="mx-auto w-full max-w-[340px] lg:max-w-[380px]">
+            <div className="relative mx-auto w-full max-w-[340px] lg:max-w-[380px]">
+              {/* Floating badges over the photo — decorative, click-through. */}
+              <span
+                aria-hidden
+                className="glass-panel floaty pointer-events-none absolute -left-3 top-8 z-10 hidden items-center gap-2 border border-acid/50 px-3 py-2 font-mono text-[0.62rem] text-acid shadow-[3px_3px_0_0_rgba(199,245,66,0.35)] sm:flex"
+                style={{ "--float-rotate": "-2deg" } as React.CSSProperties}
+              >
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-acid opacity-60" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-acid" />
+                </span>
+                pokhara · 28.21°n 83.99°e
+              </span>
+              <span
+                aria-hidden
+                className="kanji pointer-events-none absolute -bottom-4 right-6 z-10 grid h-12 w-12 rotate-6 place-items-center border border-vermilion/70 bg-carbon/90 text-lg text-vermilion shadow-[3px_3px_0_0_rgba(255,106,68,0.35)]"
+              >
+                飛
+              </span>
               <TiltCard className="group relative rotate-2 transition-transform duration-500 hover:rotate-0">
                 <div className="pointer-events-none absolute -inset-2 -z-10 border border-acid/60" />
                 <button
@@ -395,8 +421,8 @@ export function Hero() {
         </motion.a>
       </motion.div>
 
-      <div className="relative z-10 border-t border-line bg-carbon-2 py-3.5">
-        <div className="flex overflow-hidden">
+      <div className="group/ticker relative z-10 border-t border-line bg-carbon-2 py-3.5">
+        <div className="mask-fade-x flex overflow-hidden">
           <div className="ticker flex shrink-0 items-center gap-8 pr-8">
             {Array.from({ length: 3 }).flatMap((_, copy) =>
               [

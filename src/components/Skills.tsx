@@ -32,10 +32,14 @@ export function Skills() {
             );
             return (
             <Reveal key={group.label} delay={0.05 * i}>
-              <div className="group flex h-full flex-col border border-line bg-carbon-2 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]">
+              <div className="group relative flex h-full flex-col overflow-hidden border border-line bg-carbon-2 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-acid to-sky transition-transform duration-500 group-hover:scale-x-100"
+                />
                 <div className="flex items-baseline justify-between">
                   <h3 className="label text-acid">{group.label}</h3>
-                  <span className="font-mono text-xs text-muted transition-colors duration-300 group-hover:text-acid">
+                  <span className="border border-line bg-carbon px-1.5 py-0.5 font-mono text-[0.62rem] text-muted transition-all duration-300 group-hover:border-acid group-hover:text-acid">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
@@ -43,7 +47,7 @@ export function Skills() {
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="flex items-center gap-1.5 border border-line bg-carbon px-2.5 py-1.5 text-sm text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid"
+                      className="flex items-center gap-1.5 border border-line bg-carbon px-2.5 py-1.5 text-sm text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[2px_2px_0_0_#c7f542]"
                     >
                       <SkillIcon skill={skill} className="h-4 w-4 shrink-0 text-muted transition-colors duration-200 group-hover:text-acid" />
                       {skill}

@@ -78,7 +78,7 @@ export function EducationCertifications() {
             <StaggerGroup className="space-y-3">
               {education.map((edu, i) => (
                 <StaggerItem key={edu.degree}>
-                  <div className="group flex items-start justify-between gap-4 border border-line bg-carbon-2 p-5 transition-colors duration-300 hover:border-acid">
+                  <div className="group flex items-start justify-between gap-4 border border-line bg-carbon-2 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]">
                     <span className="font-mono pt-0.5 text-xs text-muted">
                       0{i + 1}
                     </span>

@@ -101,7 +101,7 @@ export function Navbar() {
             <Kamon className="h-10 w-10 text-acid/80" />
             <a
               href="#top"
-              className="font-display grid h-10 w-10 place-items-center border border-line text-lg font-bold italic text-ink transition-colors hover:border-acid hover:text-acid"
+              className="font-display grid h-10 w-10 place-items-center border border-line text-lg font-bold italic text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542]"
               aria-label="Top"
             >
               s.
@@ -137,7 +137,9 @@ export function Navbar() {
                   </span>
                   <span
                     className={`h-1.5 w-1.5 transition-all duration-200 group-hover:scale-150 group-hover:bg-acid ${
-                      isActive ? "scale-150 bg-acid" : "bg-muted"
+                      isActive
+                        ? "scale-150 bg-acid ring-[3px] ring-acid/25"
+                        : "bg-muted"
                     }`}
                   />
                 </a>
@@ -189,7 +191,7 @@ export function Navbar() {
             // The open menu needs an opaque backdrop, otherwise the hero
             // content shows straight through the links.
             scrolled || open
-              ? "bg-carbon/95 backdrop-blur"
+              ? "bg-carbon/95 shadow-[0_10px_36px_rgba(0,0,0,0.45)] backdrop-blur"
               : "bg-transparent"
           }`}
         >
@@ -232,20 +234,44 @@ export function Navbar() {
                   aria-label="Mobile section navigation"
                   className="flex flex-col px-5 py-2"
                 >
-                  {links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                      className="flex items-baseline gap-3 border-b border-line/60 py-3.5 last:border-0"
-                    >
-                      <span className="label text-acid">{kanjiOf(link.index)}</span>
-                      <span className="text-sm font-medium text-ink">
-                        {link.label}
-                      </span>
-                      <ArrowUpRight className="ml-auto h-4 w-4 text-muted" />
-                    </a>
-                  ))}
+                  {links.map((link) => {
+                    const isActive = link.href === `#${active}`;
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setOpen(false)}
+                        aria-current={isActive ? "true" : undefined}
+                        className={`group flex items-baseline gap-3 border-b border-line/60 px-2 py-3.5 transition-all duration-200 last:border-0 hover:bg-acid/[0.06] ${
+                          isActive
+                            ? "shadow-[inset_3px_0_0_0_#c7f542]"
+                            : ""
+                        }`}
+                      >
+                        <span className="label text-acid">{kanjiOf(link.index)}</span>
+                        <span
+                          className={`text-sm font-medium transition-colors duration-200 ${
+                            isActive ? "text-acid" : "text-ink group-hover:text-acid"
+                          }`}
+                        >
+                          {link.label}
+                        </span>
+                        <ArrowUpRight
+                          className={`ml-auto h-4 w-4 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                            isActive ? "text-acid" : "text-muted"
+                          }`}
+                        />
+                      </a>
+                    );
+                  })}
+                  <a
+                    href="#contact"
+                    onClick={() => setOpen(false)}
+                    className="mt-4 mb-2 inline-flex items-center justify-center gap-2 bg-acid px-6 py-3 text-sm font-bold text-carbon shadow-[4px_4px_0_0_#ece9de] transition-all duration-200 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                  >
+                    Get in touch
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
                 </nav>
               </motion.div>
             )}

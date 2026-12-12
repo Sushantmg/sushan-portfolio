@@ -24,6 +24,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -139,6 +140,81 @@ html {
 .ticker {
   animation: ticker 34s linear infinite;
 }
+/* Pause the marquee on hover so it can actually be read, and fade both
+   edges into the page instead of hard-clipping the cut-off items. */
+.group\/ticker:hover .ticker {
+  animation-play-state: paused;
+}
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--float-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(var(--float-rotate, 0deg));
+  }
+}
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+/* Animated underline for inline links — grows from the left on hover
+   instead of relying on a static decoration. */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover,
+a:hover > .link-underline {
+  background-size: 100% 1.5px;
+}
+
+/* Frosted panel used for floating badges over imagery. */
+.glass-panel {
+  background: rgba(16, 18, 15, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Giant outlined wordmark rendered at the foot of the page. */
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 233, 222, 0.16);
+  user-select: none;
+}
 
 @keyframes drift {
   0%,
@@ -241,7 +317,9 @@ html {
   }
   .ticker,
   .caret,
-  .drift {
+  .drift,
+  .floaty,
+  .spin-slow {
     animation: none;
   }
   .shine::before {
