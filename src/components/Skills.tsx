@@ -38,7 +38,12 @@ export function Skills() {
                   className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-acid to-sky transition-transform duration-500 group-hover:scale-x-100"
                 />
                 <div className="flex items-baseline justify-between">
-                  <h3 className="label text-acid">{group.label}</h3>
+                  <h3 className="label text-acid">
+                    {group.label}
+                    <span className="ml-2 text-muted">
+                      · {group.skills.length}
+                    </span>
+                  </h3>
                   <span className="border border-line bg-carbon px-1.5 py-0.5 font-mono text-[0.62rem] text-muted transition-all duration-300 group-hover:border-acid group-hover:text-acid">
                     {String(i + 1).padStart(2, "0")}
                   </span>

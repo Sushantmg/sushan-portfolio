@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { profile, roles } from "@/lib/data";
+import { certifications, profile, projects, roles } from "@/lib/data";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { Kamon } from "./Kamon";
@@ -325,6 +325,27 @@ export function Hero() {
               <TerminalCard />
             </motion.div>
 
+            {/* Quick facts for small screens — the full strip below the
+                fold of the desktop layout is hidden under lg. */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.75, duration: 0.6 }}
+              className="mt-8 flex flex-wrap gap-2 font-mono text-[0.65rem] text-muted lg:hidden"
+            >
+              <span className="border border-line bg-carbon-2 px-2.5 py-1.5">
+                <span className="text-acid">{projects.length}</span> production
+                builds
+              </span>
+              <span className="border border-line bg-carbon-2 px-2.5 py-1.5">
+                <span className="text-acid">{certifications.length}</span> certs
+                &amp; diplomas
+              </span>
+              <span className="border border-line bg-carbon-2 px-2.5 py-1.5">
+                pokhara, nepal · <span className="text-acid">npt</span>
+              </span>
+            </motion.div>
+
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -398,6 +419,10 @@ export function Hero() {
                   </span>
                 </button>
               </TiltCard>
+              <div className="mt-3 flex items-center justify-between border border-line bg-carbon-2 px-3 py-2 font-mono text-[0.62rem] text-muted">
+                <span>aerial self-portrait · dji</span>
+                <span className="text-acid">pokhara · 2026</span>
+              </div>
             </div>
           </motion.div>
         </div>

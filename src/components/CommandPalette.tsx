@@ -194,7 +194,7 @@ export function CommandPalette() {
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.97, y: -10 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-className="w-full max-w-lg overflow-hidden border border-line bg-carbon-2 shadow-2xl"
+className="w-full max-w-lg overflow-hidden border border-acid/30 bg-carbon-2 shadow-[6px_6px_0_0_#c7f542]"
           onClick={(e) => e.stopPropagation()}
           ref={panelRef}
           role="dialog"

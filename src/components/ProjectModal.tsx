@@ -124,7 +124,7 @@ export function ProjectModal({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 30, opacity: 0 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="relative max-h-full w-full max-w-2xl overflow-hidden border border-line bg-carbon-2 shadow-2xl"
+            className="relative max-h-full w-full max-w-2xl overflow-hidden border border-acid/30 bg-carbon-2 shadow-[8px_8px_0_0_#c7f542]"
             onClick={(e) => e.stopPropagation()}
             ref={panelRef}
             role="dialog"
@@ -143,7 +143,7 @@ export function ProjectModal({
                     <span className="label text-muted">/ case</span>
                   )}
                 </div>
-                <h3 className="font-display mt-2 text-3xl font-semibold text-ink">
+                <h3 className="font-display mt-2 text-balance text-3xl font-semibold text-ink">
                   {project.name}
                 </h3>
                 <p className="label mt-1 text-muted">{project.tagline}</p>
@@ -186,7 +186,7 @@ export function ProjectModal({
                 <span className="label text-acid">/ scope</span>
                 <span className="h-px flex-1 bg-line" />
               </div>
-              <p className="mt-2 font-mono text-xs leading-relaxed text-ink">
+              <p className="mt-3 border border-line bg-carbon px-3.5 py-3 font-mono text-xs leading-relaxed text-ink shadow-[3px_3px_0_0_rgba(199,245,66,0.25)]">
                 <span className="text-acid">&gt;</span> {project.scope}
               </p>
 
@@ -196,8 +196,13 @@ export function ProjectModal({
               </div>
               <ul className="mt-3 space-y-2.5">
                 {project.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2.5 text-sm text-ink">
-                    <span className="mt-1 text-acid">▸</span>
+                  <li
+                    key={h}
+                    className="group flex items-start gap-2.5 px-2 py-1 text-sm text-ink transition-all duration-200 hover:bg-carbon hover:shadow-[inset_3px_0_0_0_#c7f542]"
+                  >
+                    <span className="mt-1 text-acid transition-transform duration-200 group-hover:translate-x-0.5">
+                      ▸
+                    </span>
                     {h}
                   </li>
                 ))}
@@ -211,7 +216,7 @@ export function ProjectModal({
                 {project.tags.map((t) => (
                   <span
                     key={t}
-                    className="border border-line px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-muted"
+                    className="border border-line bg-carbon px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[2px_2px_0_0_#c7f542]"
                   >
                     {t}
                   </span>

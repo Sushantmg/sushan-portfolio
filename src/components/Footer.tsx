@@ -39,6 +39,7 @@ export function Footer() {
         <p className="flex items-center gap-2">
           built by hand <span className="text-acid">→</span> next.js ·
           typescript · tailwind
+          <span className="text-line">/</span> pokhara, npt
           <span className="ml-2 inline-flex items-center gap-1.5 text-acid">
             <span className="h-1 w-1 animate-pulse bg-acid" />
             <LiveClock timeZone="Asia/Kathmandu" />

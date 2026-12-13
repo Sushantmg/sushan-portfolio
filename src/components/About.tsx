@@ -38,7 +38,7 @@ export function About() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="max-w-2xl text-lg leading-relaxed text-ink first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:font-bold first-letter:leading-[0.85] first-letter:text-acid sm:text-2xl">
+              <p className="drop-cap max-w-2xl text-lg leading-relaxed text-ink sm:text-2xl">
                 {profile.summary}
               </p>
             </Reveal>

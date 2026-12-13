@@ -59,7 +59,7 @@ export function MobileDock() {
               aria-label={item.label}
               aria-current={isActive ? "true" : undefined}
               title={item.label}
-              className={`grid w-12 place-items-center py-2.5 font-mono text-sm transition-all duration-200 ${
+              className={`flex w-14 flex-col items-center gap-1 py-2 font-mono text-sm transition-all duration-200 ${
                 isActive
                   ? "text-acid"
                   : "text-muted hover:-translate-y-0.5 hover:text-acid"
@@ -73,6 +73,13 @@ export function MobileDock() {
                 }`}
               >
                 <span className="kanji">{item.kanji}</span>
+              </span>
+              <span
+                className={`text-[0.52rem] uppercase tracking-[0.14em] transition-colors duration-200 ${
+                  isActive ? "text-acid" : "text-muted"
+                }`}
+              >
+                {item.label}
               </span>
             </a>
           );

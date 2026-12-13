@@ -155,7 +155,7 @@ export default async function CasePage({
           </Link>
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[0.68rem] text-muted transition-colors hover:border-acid hover:text-acid"
+            className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[0.68rem] text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542] active:translate-y-0 active:shadow-none"
           >
             <ArrowLeft className="h-3 w-3" /> all projects
           </Link>
@@ -163,6 +163,12 @@ export default async function CasePage({
       </header>
 
       <article className="relative z-10 mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+        <span
+          aria-hidden
+          className="font-display pointer-events-none absolute right-2 top-6 -z-10 hidden select-none text-[9rem] font-bold leading-none text-ink/[0.05] sm:block"
+        >
+          {String(index + 1).padStart(2, "0")}
+        </span>
         <nav aria-label="Breadcrumb" className="label flex items-center gap-2 text-muted">
           <Link href="/" className="transition-colors hover:text-acid">
             home
@@ -186,12 +192,12 @@ export default async function CasePage({
           )}
         </div>
 
-        <h1 className="font-display mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
+        <h1 className="font-display mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
           {project.name}
         </h1>
         <p className="label mt-3 text-muted">{project.tagline}</p>
 
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink">
+        <p className="drop-cap mt-8 max-w-2xl text-lg leading-relaxed text-ink">
           {project.description}
         </p>
 
@@ -222,9 +228,11 @@ export default async function CasePage({
             {project.highlights.map((h) => (
               <li
                 key={h}
-                className="flex items-start gap-3 text-sm leading-relaxed text-ink"
+                className="group flex items-start gap-3 px-2 py-1.5 text-sm leading-relaxed text-ink transition-all duration-200 hover:bg-carbon-2 hover:shadow-[inset_3px_0_0_0_#c7f542]"
               >
-                <span className="mt-1.5 text-acid">▸</span>
+                <span className="mt-1.5 text-acid transition-transform duration-200 group-hover:translate-x-0.5">
+                  ▸
+                </span>
                 {h}
               </li>
             ))}
@@ -240,7 +248,7 @@ export default async function CasePage({
             {project.tags.map((t) => (
               <span
                 key={t}
-                className="border border-line px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-wider text-muted"
+                className="border border-line bg-carbon-2 px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-wider text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[2px_2px_0_0_#c7f542]"
               >
                 {t}
               </span>
@@ -259,7 +267,7 @@ export default async function CasePage({
                 <li key={note.title}>
                   <Link
                     href={`/journal/${noteSlug(note.title)}`}
-                    className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-line bg-carbon-2 p-4 transition-colors duration-300 hover:border-acid"
+                    className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
                   >
                     <time
                       dateTime={note.date}
@@ -291,7 +299,7 @@ export default async function CasePage({
                 <li key={p.name}>
                   <Link
                     href={`/case/${slugify(p.name)}`}
-                    className="group flex h-full flex-col border border-line bg-carbon-2 p-4 transition-colors duration-300 hover:border-acid"
+                    className="group flex h-full flex-col border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
                   >
                     <span className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-acid">
                       {p.name}
@@ -315,7 +323,7 @@ export default async function CasePage({
               rel="noopener noreferrer"
               aria-label={`Open ${project.name} live demo (opens in a new tab)`}
               title="Opens in a new tab"
-              className="hard-shadow-sm border border-line bg-carbon-2 px-4 py-2 font-mono text-xs text-ink transition-transform duration-200 hover:-translate-y-0.5 hover:text-acid"
+              className="hard-shadow-sm border border-line bg-carbon-2 px-4 py-2 font-mono text-xs text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid active:translate-y-0 active:shadow-none"
             >
               live demo
             </a>
@@ -327,7 +335,7 @@ export default async function CasePage({
               rel="noopener noreferrer"
               aria-label={`Open ${project.name} GitHub repository (opens in a new tab)`}
               title="Opens in a new tab"
-              className="hard-shadow-sm border border-line bg-carbon-2 px-4 py-2 font-mono text-xs text-ink transition-transform duration-200 hover:-translate-y-0.5 hover:text-acid"
+              className="hard-shadow-sm border border-line bg-carbon-2 px-4 py-2 font-mono text-xs text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid active:translate-y-0 active:shadow-none"
             >
               github
             </a>

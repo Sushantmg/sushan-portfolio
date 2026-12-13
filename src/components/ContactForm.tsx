@@ -116,19 +116,21 @@ export function ContactForm() {
     // submission and show a raw tooltip instead of the form's own message
     // (and would stop the custom validation from ever running).
     <form onSubmit={submit} noValidate className="border-b border-line p-5">
-      <label htmlFor="cn-name" className="label text-muted">
-        / from
-      </label>
-      <input
-        id="cn-name"
-        name="name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="your name"
-        maxLength={80}
-        autoComplete="name"
-        className="mt-2 w-full border-b border-line bg-transparent pb-2 font-mono text-sm text-ink caret-acid placeholder:text-muted transition-colors duration-200 focus:border-acid focus:outline-none"
-      />
+      <div className="border-l-2 border-transparent pl-3 transition-colors duration-200 focus-within:border-acid">
+        <label htmlFor="cn-name" className="label text-muted">
+          / from
+        </label>
+        <input
+          id="cn-name"
+          name="name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="your name"
+          maxLength={80}
+          autoComplete="name"
+          className="mt-2 w-full border-b border-line bg-transparent pb-2 font-mono text-sm text-ink caret-acid placeholder:text-muted transition-colors duration-200 focus:border-acid focus:bg-acid/[0.03] focus:outline-none"
+        />
+      </div>
       <span className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden>
         <label htmlFor="cn-company">Company (leave blank)</label>
         <input
@@ -140,9 +142,14 @@ export function ContactForm() {
           defaultValue=""
         />
       </span>
-      <label htmlFor="cn-email" className="label mt-4 block text-muted">
-        / reply-to <span className="text-muted">(optional)</span>
-      </label>
+      <div
+        className={`mt-5 border-l-2 pl-3 transition-colors duration-200 focus-within:border-acid ${
+          errorField === "email" ? "border-vermilion" : "border-transparent"
+        }`}
+      >
+        <label htmlFor="cn-email" className="label block text-muted">
+          / reply-to <span className="text-muted">(optional)</span>
+        </label>
       <input
         id="cn-email"
         name="email"
@@ -159,11 +166,19 @@ export function ContactForm() {
         inputMode="email"
         aria-describedby={errorField === "email" ? "cn-status" : undefined}
         aria-invalid={errorField === "email"}
-        className="mt-2 w-full border-b border-line bg-transparent pb-2 font-mono text-sm text-ink caret-acid placeholder:text-muted transition-colors duration-200 focus:border-acid focus:outline-none"
-      />
-      <label htmlFor="cn-message" className="label mt-4 block text-muted">
-        / message
-      </label>
+        className={`mt-2 w-full border-b bg-transparent pb-2 font-mono text-sm text-ink caret-acid placeholder:text-muted transition-colors duration-200 focus:border-acid focus:bg-acid/[0.03] focus:outline-none ${
+          errorField === "email" ? "border-vermilion" : "border-line"
+        }`}
+        />
+      </div>
+      <div
+        className={`mt-5 border-l-2 pl-3 transition-colors duration-200 focus-within:border-acid ${
+          errorField === "message" ? "border-vermilion" : "border-transparent"
+        }`}
+      >
+        <label htmlFor="cn-message" className="label block text-muted">
+          / message
+        </label>
       <textarea
         id="cn-message"
         name="message"
@@ -180,15 +195,26 @@ export function ContactForm() {
         required
         aria-describedby="cn-status"
         aria-invalid={errorField === "message"}
-        className="mt-2 w-full resize-none border-b border-line bg-transparent pb-2 font-mono text-sm text-ink caret-acid placeholder:text-muted transition-colors duration-200 focus:border-acid focus:outline-none"
-      />
+        className={`mt-2 w-full resize-none border-b bg-transparent pb-2 font-mono text-sm text-ink caret-acid placeholder:text-muted transition-colors duration-200 focus:border-acid focus:bg-acid/[0.03] focus:outline-none ${
+          errorField === "message" ? "border-vermilion" : "border-line"
+        }`}
+        />
+      </div>
       <div className="mt-3 flex items-center justify-between gap-3">
         <span
           id="cn-status"
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          className={`font-mono text-[0.65rem] ${status === "error" ? "text-vermilion" : status === "sent" ? "text-acid" : "text-muted"}`}
+          className={`font-mono text-[0.65rem] transition-colors duration-200 ${
+            status === "error"
+              ? "text-vermilion"
+              : status === "sent"
+                ? "text-acid"
+                : status === "idle" && message.length > MAX * 0.9
+                  ? "text-vermilion"
+                  : "text-muted"
+          }`}
         >
           {status === "sending"
             ? "sending…"
@@ -203,9 +229,10 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={!message.trim() || status === "sending"}
-          className="inline-flex items-center gap-2 bg-acid px-4 py-2 text-xs font-bold text-carbon shadow-[3px_3px_0_0_#ece9de] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_#ece9de] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0_0_#ece9de] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+          className="group inline-flex items-center gap-2 bg-acid px-4 py-2 text-xs font-bold text-carbon shadow-[3px_3px_0_0_#ece9de] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_#ece9de] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0_0_#ece9de] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
         >
-          send <Send className="h-3.5 w-3.5" />
+          send{" "}
+          <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </button>
       </div>
     </form>

@@ -137,7 +137,7 @@ function Chip({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="border border-line bg-carbon-2 px-2.5 py-1 text-left font-mono text-[0.68rem] text-muted transition-all duration-200 hover:border-acid hover:text-acid"
+      className="border border-line bg-carbon-2 px-2.5 py-1 text-left font-mono text-[0.68rem] text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[2px_2px_0_0_#c7f542]"
     >
       {label}
     </button>
@@ -410,7 +410,7 @@ export function Chatbot() {
         className={`fixed bottom-5 right-5 z-50 flex h-14 items-center gap-2.5 border px-4 font-mono text-xs font-bold uppercase tracking-widest transition-all duration-200 ${
           open
             ? "border-line bg-carbon text-ink hover:border-acid hover:text-acid"
-            : "hard-shadow-sm border-acid bg-acid text-carbon hover:-translate-y-0.5"
+            : "hard-shadow-sm border-acid bg-acid text-carbon hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#ece9de] active:translate-y-0 active:shadow-[2px_2px_0_0_#ece9de]"
         }`}
       >
         {open ? (
@@ -446,7 +446,7 @@ export function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-24 right-4 z-50 flex h-[min(34rem,calc(100dvh-7.5rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden border border-line bg-carbon shadow-2xl sm:right-6"
+            className="fixed bottom-24 right-4 z-50 flex h-[min(34rem,calc(100dvh-7.5rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden border border-acid/30 bg-carbon shadow-[6px_6px_0_0_#c7f542] sm:right-6"
             data-chat-panel="true"
             role="dialog"
             aria-label={`Chat with ${botMeta.name}`}
@@ -565,8 +565,8 @@ export function Chatbot() {
                         title={streaming ? "click to finish" : undefined}
                         className={`max-w-[92%] whitespace-pre-line font-mono text-[0.82rem] leading-relaxed ${
                           m.from === "user"
-                            ? "border border-acid/60 bg-acid/10 px-3 py-2 text-acid"
-                            : "border border-line bg-carbon-2 px-3 py-2 text-ink"
+                            ? "border border-acid/60 bg-acid/10 px-3 py-2 text-acid shadow-[3px_3px_0_0_rgba(199,245,66,0.2)]"
+                            : "border border-line bg-carbon-2 px-3 py-2 text-ink shadow-[3px_3px_0_0_rgba(236,233,222,0.08)]"
                         } ${streaming ? "cursor-pointer" : ""}`}
                       >
                         <MessageText

@@ -116,7 +116,7 @@ export default function JournalIndexPage() {
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[0.68rem] text-muted transition-colors hover:border-acid hover:text-acid"
+            className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[0.68rem] text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542] active:translate-y-0 active:shadow-none"
           >
             <ArrowLeft className="h-3 w-3" /> back home
           </Link>
@@ -186,8 +186,14 @@ export default function JournalIndexPage() {
               <li key={slug}>
                 <Link
                   href={`/journal/${slug}`}
-                  className="group flex flex-col gap-3 border border-line bg-carbon p-5 transition-colors duration-300 hover:border-acid sm:p-6"
+                  className="group relative flex flex-col gap-3 overflow-hidden border border-line bg-carbon p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[5px_5px_0_0_#c7f542] sm:p-6"
                 >
+                  <span
+                    aria-hidden
+                    className="font-display pointer-events-none absolute -bottom-4 right-3 text-7xl font-bold leading-none text-ink/[0.04] transition-colors duration-300 group-hover:text-acid/10"
+                  >
+                    {String(ordered.length - i).padStart(2, "0")}
+                  </span>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.65rem] text-muted">
                     <span className="text-acid">
                       {String(ordered.length - i).padStart(2, "0")}
@@ -210,7 +216,7 @@ export default function JournalIndexPage() {
                       {note.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-[0.62rem] uppercase tracking-wider text-muted transition-colors group-hover:text-acid"
+                          className="border border-line bg-carbon-2 px-2 py-0.5 font-mono text-[0.62rem] uppercase tracking-wider text-muted transition-colors duration-300 group-hover:border-acid/40 group-hover:text-acid"
                         >
                           {tag}
                         </span>

@@ -17,7 +17,8 @@ export default function Error({
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-carbon px-5 py-24">
-      <div className="w-full max-w-lg border border-line bg-carbon-2 p-8 text-center">
+      <div className="w-full max-w-lg overflow-hidden border border-line bg-carbon-2 p-8 text-center shadow-[6px_6px_0_0_#ff6a44]">
+        <div aria-hidden className="-mx-8 -mt-8 mb-8 h-1.5 bg-vermilion" />
         <span className="kanji border border-vermilion/60 px-2 py-0.5 text-sm text-vermilion">
           崩
         </span>

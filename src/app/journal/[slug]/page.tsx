@@ -143,7 +143,7 @@ export default async function JournalPostPage({
           </Link>
           <Link
             href="/journal"
-            className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[0.68rem] text-muted transition-colors hover:border-acid hover:text-acid"
+            className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[0.68rem] text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542] active:translate-y-0 active:shadow-none"
           >
             <ArrowLeft className="h-3 w-3" /> all notes
           </Link>
@@ -168,7 +168,7 @@ export default async function JournalPostPage({
           {note.date}
         </time>
 
-        <h1 className="font-display mt-4 text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
+        <h1 className="font-display mt-4 text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
           {note.title}
         </h1>
 
@@ -194,7 +194,7 @@ export default async function JournalPostPage({
           />
         </div>
 
-        <p className="font-display mt-10 border-l-2 border-acid pl-5 text-xl font-light italic leading-snug text-muted">
+        <p className="font-display mt-10 border border-line border-l-2 border-l-acid bg-carbon-2 p-5 text-xl font-light italic leading-snug text-muted shadow-[4px_4px_0_0_rgba(199,245,66,0.2)]">
           {note.excerpt}
         </p>
 
@@ -202,7 +202,9 @@ export default async function JournalPostPage({
           {note.body.map((paragraph, i) => (
             <p
               key={i}
-              className="text-[1.02rem] leading-[1.8] text-ink/90"
+              className={`text-[1.02rem] leading-[1.8] text-ink/90 ${
+                i === 0 ? "drop-cap" : ""
+              }`}
             >
               {paragraph}
             </p>
@@ -217,7 +219,7 @@ export default async function JournalPostPage({
             {newer ? (
               <Link
                 href={`/journal/${slugify(newer.title)}`}
-                className="group flex flex-col border border-line bg-carbon-2 p-4 transition-colors duration-300 hover:border-acid"
+                className="group flex flex-col border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
               >
                 <span className="label text-muted">newer</span>
                 <span className="font-display mt-2 text-lg font-semibold text-ink transition-colors group-hover:text-acid">
@@ -230,7 +232,7 @@ export default async function JournalPostPage({
             {older && (
               <Link
                 href={`/journal/${slugify(older.title)}`}
-                className="group flex flex-col border border-line bg-carbon-2 p-4 transition-colors duration-300 hover:border-acid sm:text-right"
+                className="group flex flex-col border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542] sm:text-right"
               >
                 <span className="label text-muted">older</span>
                 <span className="font-display mt-2 text-lg font-semibold text-ink transition-colors group-hover:text-acid">
@@ -252,7 +254,7 @@ export default async function JournalPostPage({
                 <li key={project.name}>
                   <Link
                     href={`/case/${projectSlug(project.name)}`}
-                    className="group flex h-full flex-col border border-line bg-carbon-2 p-4 transition-colors duration-300 hover:border-acid"
+                    className="group flex h-full flex-col border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
                   >
                     <span className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-acid">
                       {project.name}

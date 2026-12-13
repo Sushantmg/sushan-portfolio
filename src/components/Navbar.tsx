@@ -23,6 +23,7 @@ const kanjiOf = (index: string) => KANJI[(parseInt(index, 10) || 1) - 1];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [pct, setPct] = useState(0);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("top");
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -31,7 +32,11 @@ export function Navbar() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setPct(max > 0 ? Math.round((window.scrollY / max) * 100) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -154,6 +159,12 @@ export function Navbar() {
             </span>
             <span className="select-none font-mono text-[0.6rem] text-muted">
               ~/<span className="text-acid">{active}</span>
+            </span>
+            <span
+              className="select-none font-mono text-[0.6rem] text-muted"
+              aria-hidden
+            >
+              <span className="text-acid">{pct}%</span>
             </span>
             <a
               href={profile.github}

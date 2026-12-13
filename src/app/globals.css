@@ -205,6 +205,29 @@ a:hover > .link-underline {
   -webkit-backdrop-filter: blur(10px);
 }
 
+/* Editorial drop cap — shared by About, case files, and journal posts. */
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 3.3em;
+  font-weight: 700;
+  line-height: 0.82;
+  padding-right: 0.14em;
+  padding-top: 0.06em;
+  color: #c7f542;
+}
+
+/* Browsers paint autofilled fields with a light yellow/white background
+   that clashes with the dark theme — repaint them in carbon instead. */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #ece9de;
+  caret-color: #c7f542;
+  -webkit-box-shadow: 0 0 0 1000px #141712 inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 /* Giant outlined wordmark rendered at the foot of the page. */
 .footer-wordmark {
   font-family: var(--font-display);

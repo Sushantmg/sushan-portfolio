@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Clock } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { noteReadTime, noteSlug, notes } from "@/lib/data";
@@ -64,7 +64,13 @@ export function Journal() {
         <div className="border-t border-line">
           {visible.map((note, i) => (
             <Reveal key={note.title} delay={0.04 * i}>
-              <article className="group grid gap-3 border-b border-line py-8 transition-all duration-300 hover:bg-carbon/60 hover:shadow-[inset_3px_0_0_0_#c7f542] sm:grid-cols-12 sm:gap-6 sm:px-4">
+              <article className="group relative grid gap-3 overflow-hidden border-b border-line py-8 transition-all duration-300 hover:bg-carbon/60 hover:shadow-[inset_3px_0_0_0_#c7f542] sm:grid-cols-12 sm:gap-6 sm:px-4">
+                <span
+                  aria-hidden
+                  className="font-display pointer-events-none absolute -top-2 right-4 hidden text-6xl font-bold leading-none text-ink/[0.04] transition-colors duration-300 group-hover:text-acid/10 lg:block"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <div className="font-mono text-xs text-acid sm:col-span-2 sm:pt-1.5">
                   <time dateTime={note.date}>{note.date}</time>
                 </div>
@@ -96,7 +102,8 @@ export function Journal() {
                         {t}
                       </button>
                     ))}
-                    <span className="font-mono text-[0.62rem] text-muted">
+                    <span className="inline-flex items-center gap-1.5 border border-line bg-carbon px-2 py-1 font-mono text-[0.62rem] text-muted transition-colors duration-300 group-hover:border-acid/40 group-hover:text-acid">
+                      <Clock className="h-3 w-3" aria-hidden />
                       {noteReadTime(note)} min read
                     </span>
                   </div>

@@ -19,17 +19,38 @@ export function Experience() {
           }
         />
 
-        <div className="border-t border-line">
+        <div className="relative border-t border-line">
+          {/* Timeline rail connecting the monogram tiles below. */}
+          <span
+            aria-hidden
+            className="absolute bottom-0 left-[27px] top-0 hidden w-px bg-gradient-to-b from-acid/50 via-line to-transparent sm:block"
+          />
           {experience.map((item, i) => {
             const cases = projectsForCompany(item.company);
+            const monogram = item.company
+              .split("—")[0]
+              .trim()
+              .split(/\s+/)
+              .slice(0, 2)
+              .map((w) => w[0])
+              .join("")
+              .toUpperCase();
             return (
             <Reveal key={item.company} delay={0.04 * i}>
-              <div className="group grid gap-2 border-b border-line py-8 transition-all duration-300 hover:bg-carbon/60 hover:shadow-[inset_3px_0_0_0_#c7f542] sm:grid-cols-12 sm:gap-6 sm:px-4">
-                <div className="font-mono text-xs text-acid sm:col-span-1 sm:pt-1.5">
-                  0{i + 1}
+              <div className="group relative grid gap-2 border-b border-line py-8 transition-all duration-300 hover:bg-carbon/60 hover:shadow-[inset_3px_0_0_0_#c7f542] sm:grid-cols-12 sm:gap-6 sm:px-4">
+                <div className="sm:col-span-1 sm:pt-0.5">
+                  <span
+                    aria-hidden
+                    className="font-display grid h-11 w-11 place-items-center border border-line bg-carbon text-sm font-bold italic text-acid transition-all duration-300 group-hover:border-acid group-hover:bg-acid group-hover:text-carbon group-hover:shadow-[3px_3px_0_0_#ece9de]"
+                  >
+                    {monogram}
+                  </span>
+                  <span className="mt-2 block font-mono text-[0.62rem] text-muted">
+                    0{i + 1}
+                  </span>
                 </div>
                 <div className="sm:col-span-5 sm:pt-1.5">
-                  <h3 className="font-display text-xl font-semibold text-ink transition-colors duration-300 group-hover:text-acid sm:text-2xl">
+                  <h3 className="font-display text-xl font-semibold text-ink transition-all duration-300 group-hover:translate-x-1 group-hover:text-acid sm:text-2xl">
                     {item.company}
                   </h3>
                   <p className="label mt-1 text-muted">{item.role}</p>
@@ -50,7 +71,7 @@ export function Experience() {
                         key={point}
                         className="flex gap-3 text-sm leading-relaxed text-muted"
                       >
-                        <span className="mt-2 h-1 w-1 shrink-0 bg-acid" />
+                        <span className="mt-2 h-1 w-1 shrink-0 bg-acid transition-colors duration-300 group-hover:bg-vermilion" />
                         <span className="transition-colors duration-300 group-hover:text-ink">
                           {point}
                         </span>
