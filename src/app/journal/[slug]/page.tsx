@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Kamon } from "@/components/Kamon";
+import { ArrowUpRight } from "lucide-react";
+import { SubpageHeader } from "@/components/SubpageHeader";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { ShareActions } from "@/components/ShareActions";
 import {
@@ -133,22 +133,11 @@ export default async function JournalPostPage({
         }}
       />
 
-      <header className="relative z-10 border-b border-line">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-2">
-            <Kamon className="h-8 w-8 text-acid" />
-            <span className="font-display text-xl font-bold italic text-ink">
-              sushan<span className="text-acid">.</span>
-            </span>
-          </Link>
-          <Link
-            href="/journal"
-            className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[0.68rem] text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542] active:translate-y-0 active:shadow-none"
-          >
-            <ArrowLeft className="h-3 w-3" /> all notes
-          </Link>
-        </div>
-      </header>
+      <SubpageHeader
+        backHref="/journal"
+        backLabel="all notes"
+        containerClass="max-w-3xl"
+      />
 
       <article className="relative z-10 mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
         <nav aria-label="Breadcrumb" className="label flex items-center gap-2 text-muted">

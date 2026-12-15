@@ -4,10 +4,18 @@ import {
   education,
   experience,
   languages,
+  latestNoteDate,
   profile,
   projects,
   skillGroups,
 } from "@/lib/data";
+
+const updatedIso = `${latestNoteDate()}T00:00:00.000Z`;
+const updatedLabel = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(updatedIso));
 import { siteUrl, RSS_ALTERNATE, SOCIAL_IMAGE } from "@/lib/site";
 import { CvToolbar } from "./CvToolbar";
 
@@ -123,7 +131,7 @@ export default function CvPage() {
       <div className="mx-auto max-w-[860px]">
         <CvToolbar />
 
-        <article className="cv-sheet border border-[#dedcd0] bg-[#fbfaf6] p-6 shadow-2xl sm:p-11">
+        <article className="cv-sheet border border-[#dedcd0] bg-[#fbfaf6] p-6 shadow-[10px_10px_0_0_rgba(23,26,20,0.14)] sm:p-11">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-[2.6rem]">
@@ -298,6 +306,9 @@ export default function CvPage() {
 
           <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[#dedcd0] pt-3 font-mono text-[0.62rem] text-[#5d6154]">
             <span>Project case files &amp; full write-ups available in the portfolio</span>
+            <span className="hidden sm:inline">
+              updated <time dateTime={updatedIso}>{updatedLabel}</time>
+            </span>
             <span style={{ color: INK }}>
               {profile.name} · {profile.role}
             </span>

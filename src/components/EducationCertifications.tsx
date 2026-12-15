@@ -294,6 +294,14 @@ export function EducationCertifications() {
                   />
                 )}
               </div>
+              <div className="flex items-center justify-between border-t border-line px-4 py-2 font-mono text-[0.62rem] text-muted">
+                <span>
+                  <span className="text-acid">← →</span> browse certificates
+                </span>
+                <span>
+                  <span className="text-acid">esc</span> close
+                </span>
+              </div>
             </motion.div>
           </motion.div>
         )}

@@ -117,7 +117,7 @@ export function Shortcuts({ trigger }: { trigger?: ReactNode }) {
               role="dialog"
               aria-modal="true"
               aria-label="Keyboard shortcuts"
-              className="w-full max-w-lg border border-line bg-carbon-2 shadow-2xl"
+              className="w-full max-w-lg border border-acid/30 bg-carbon-2 shadow-[6px_6px_0_0_#c7f542]"
             >
               <div className="flex items-center justify-between border-b border-line px-5 py-4">
                 <div className="flex items-center gap-3">
@@ -153,9 +153,9 @@ export function Shortcuts({ trigger }: { trigger?: ReactNode }) {
                       {g.items.map(([key, label]) => (
                         <li
                           key={`${key}-${label}`}
-                          className="flex items-baseline justify-between gap-3"
+                          className="group flex items-baseline justify-between gap-3"
                         >
-                          <kbd className="shrink-0 border border-line bg-carbon px-1.5 py-0.5 font-mono text-[0.65rem] text-ink">
+                          <kbd className="shrink-0 border border-line bg-carbon px-1.5 py-0.5 font-mono text-[0.65rem] text-ink transition-all duration-200 group-hover:border-acid group-hover:text-acid group-hover:shadow-[2px_2px_0_0_#c7f542]">
                             {key}
                           </kbd>
                           <span className="text-right text-[0.78rem] text-muted">

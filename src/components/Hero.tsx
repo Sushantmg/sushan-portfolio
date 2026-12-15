@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -15,37 +15,66 @@ import { Magnetic } from "./Magnetic";
 import { SkillIcon } from "./SkillIcon";
 import { TiltCard } from "./TiltCard";
 
-const responseLine =
-  "sushan — full-stack & AI dev. RAG, MCP, MERN, Next.js. Open to work.";
+const TERMINAL_COMMANDS = [
+  {
+    cmd: "whoami",
+    response:
+      "sushan — full-stack & AI dev. RAG, MCP, MERN, Next.js. Open to work.",
+  },
+  {
+    cmd: "skills --top",
+    response:
+      "TypeScript · React · Next.js · RAG · MCP · LangChain · Node.js · Docker · AWS",
+  },
+  {
+    cmd: "ls ./projects",
+    response: `${projects.length} builds: ${projects.map((p) => p.name).join(" · ")}`,
+  },
+  {
+    cmd: "contact --me",
+    response: `open to work — ${profile.email} · pokhara, nepal`,
+  },
+];
 
 function TerminalCard() {
-  const [command, setCommand] = useState("");
-  const [response, setResponse] = useState("");
-  const commandDone = command === "whoami";
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [typedCmd, setTypedCmd] = useState("");
+  const [typedResp, setTypedResp] = useState("");
+  const active = TERMINAL_COMMANDS[activeIdx];
+  const cmdDone = typedCmd === active.cmd;
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCommand((prev) =>
-        prev.length < "whoami".length ? "whoami".slice(0, prev.length + 1) : prev,
-      );
-    }, 70);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    if (!commandDone) return;
-    const interval = setInterval(() => {
-      setResponse((prev) =>
-        prev.length < responseLine.length
-          ? responseLine.slice(0, prev.length + 1)
-          : prev,
-      );
-    }, 18);
-    return () => clearInterval(interval);
-  }, [commandDone]);
+    // No synchronous reset here (the lint rule forbids setState in the
+    // effect body): the first timer ticks overwrite the previous command.
+    let i = 0;
+    const cmdTimer = setInterval(() => {
+      i += 1;
+      setTypedCmd(active.cmd.slice(0, i));
+      if (i >= active.cmd.length) clearInterval(cmdTimer);
+    }, 55);
+    let j = 0;
+    let respTimer: ReturnType<typeof setInterval> | undefined;
+    const respDelay = setTimeout(() => {
+      setTypedResp("");
+      respTimer = setInterval(() => {
+        j += 1;
+        setTypedResp(active.response.slice(0, j));
+        if (j >= active.response.length && respTimer)
+          clearInterval(respTimer);
+      }, 13);
+    }, active.cmd.length * 55 + 180);
+    return () => {
+      clearInterval(cmdTimer);
+      clearTimeout(respDelay);
+      if (respTimer) clearInterval(respTimer);
+    };
+  }, [activeIdx, active.cmd, active.response]);
 
   return (
-    <div className="hard-shadow border border-line bg-carbon-2 text-left">
+    <div
+      className="hard-shadow border border-line bg-carbon-2 text-left"
+      aria-label={`Terminal demo — try: ${TERMINAL_COMMANDS.map((c) => c.cmd).join(", ")}`}
+    >
       <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
         <div className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-vermilion" />
@@ -58,20 +87,41 @@ function TerminalCard() {
           zsh
         </span>
       </div>
-      <div className="min-h-[148px] px-4 py-4 font-mono text-sm leading-8">
+      <div
+        aria-hidden
+        className="min-h-[168px] px-4 py-4 font-mono text-sm leading-8 sm:text-[0.82rem]"
+      >
         <p className="text-muted">
-          <span className="text-acid">sushan@dev</span>:~$ {command}
-          <span className="caret ml-0.5 text-acid">▍</span>
+          <span className="text-acid">sushan@dev</span>:~$ {typedCmd}
+          {!cmdDone && <span className="caret ml-0.5 text-acid">▍</span>}
         </p>
-        {commandDone && (
+        {cmdDone && (
           <p className="text-muted">
             <span className="text-acid">sushan@dev</span>:~${" "}
-            <span className="text-ink">{response}</span>
-            {response.length === responseLine.length && (
+            <span className="text-ink">{typedResp}</span>
+            {typedResp.length === active.response.length && (
               <span className="caret ml-0.5 text-acid">▍</span>
             )}
           </p>
         )}
+      </div>
+      <div className="flex flex-wrap gap-1.5 border-t border-line px-3 py-2.5">
+        {TERMINAL_COMMANDS.map((c, i) => (
+          <button
+            key={c.cmd}
+            type="button"
+            onClick={() => setActiveIdx(i)}
+            aria-pressed={i === activeIdx}
+            aria-label={`Run ${c.cmd} in terminal`}
+            className={`border px-2 py-1 font-mono text-[0.65rem] transition-all duration-200 ${
+              i === activeIdx
+                ? "border-acid bg-acid font-bold text-carbon shadow-[2px_2px_0_0_#ece9de]"
+                : "border-line text-muted hover:-translate-y-0.5 hover:border-acid hover:text-acid"
+            }`}
+          >
+            $ {c.cmd}
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -517,7 +567,18 @@ export function Hero() {
               <figcaption className="flex items-center justify-between border-x border-b border-line bg-carbon-2 px-3 py-2 font-mono text-[0.65rem] text-muted">
                 <span className="text-acid">pokhara · 2026</span>
                 <span className="flex items-center gap-3">
-                  <span className="text-acid">esc</span> close
+                  <a
+                    href="/images/drone.jpg"
+                    download="sushan-drone-pokhara-2026.jpg"
+                    className="inline-flex items-center gap-1 text-muted transition-colors hover:text-acid"
+                    aria-label="Download this photo"
+                  >
+                    <Download className="h-3 w-3" aria-hidden />
+                    download
+                  </a>
+                  <span>
+                    <span className="text-acid">esc</span> close
+                  </span>
                 </span>
               </figcaption>
               <button

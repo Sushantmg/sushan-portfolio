@@ -38,6 +38,7 @@ function writeHash(slug: string | null, replace: boolean) {
 export function Projects() {
   const [active, setActive] = useState<Project | null>(null);
   const [tag, setTag] = useState<string | null>(null);
+  const [sort, setSort] = useState<"curated" | "az">("curated");
 
   const tagCounts = projects
     .flatMap((p) => p.tags)
@@ -49,7 +50,13 @@ export function Projects() {
     (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
   );
 
-  const visible = tag ? projects.filter((p) => p.tags.includes(tag)) : projects;
+  const filtered = tag
+    ? projects.filter((p) => p.tags.includes(tag))
+    : projects;
+  const visible =
+    sort === "az"
+      ? [...filtered].sort((a, b) => a.name.localeCompare(b.name))
+      : filtered;
 
   useEffect(() => {
     const slug = readHash();
@@ -108,6 +115,18 @@ export function Projects() {
     writeHash(slugify(next.name), true);
   };
 
+  const activeIndex = active
+    ? projects.findIndex((p) => p.name === active.name)
+    : -1;
+  const prevProject =
+    activeIndex >= 0
+      ? projects[(activeIndex - 1 + projects.length) % projects.length]
+      : undefined;
+  const nextProject =
+    activeIndex >= 0
+      ? projects[(activeIndex + 1) % projects.length]
+      : undefined;
+
   return (
     <section id="projects" className="relative scroll-mt-20 border-t border-line bg-carbon-2 py-24 sm:py-32 lg:pl-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-14">
@@ -128,10 +147,41 @@ export function Projects() {
         <div className="mb-8 border border-line bg-carbon p-4 shadow-[4px_4px_0_0_rgba(199,245,66,0.18)]">
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="label text-muted">/ filter by tag</p>
-            <p aria-live="polite" className="font-mono text-[0.68rem] text-muted">
-              showing <span className="text-acid">{visible.length}</span> of{" "}
-              {projects.length} builds{tag ? ` tagged “${tag}”` : ""}
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p aria-live="polite" className="font-mono text-[0.68rem] text-muted">
+                showing <span className="text-acid">{visible.length}</span> of{" "}
+                {projects.length} builds{tag ? ` tagged “${tag}”` : ""}
+              </p>
+              <span aria-hidden className="hidden text-line sm:inline">
+                /
+              </span>
+              <span
+                className="flex items-center gap-1.5"
+                role="group"
+                aria-label="Sort projects"
+              >
+                {(
+                  [
+                    ["curated", "curated"],
+                    ["az", "a–z"],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setSort(value)}
+                    aria-pressed={sort === value}
+                    className={`border px-2 py-1 font-mono text-[0.62rem] transition-all duration-200 ${
+                      sort === value
+                        ? "border-acid bg-acid font-bold text-carbon"
+                        : "border-line text-muted hover:border-acid hover:text-acid"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </span>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by tag">
           <button
@@ -163,7 +213,7 @@ export function Projects() {
         </div>
 
         <StaggerGroup
-          key={tag ?? "all"}
+          key={`${tag ?? "all"}-${sort}`}
           className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
         >
           {visible.map((project) => {
@@ -271,6 +321,10 @@ export function Projects() {
         onClose={close}
         onPrev={() => step(-1)}
         onNext={() => step(1)}
+        index={activeIndex >= 0 ? activeIndex : undefined}
+        total={projects.length}
+        prevLabel={prevProject?.name}
+        nextLabel={nextProject?.name}
       />
     </section>
   );

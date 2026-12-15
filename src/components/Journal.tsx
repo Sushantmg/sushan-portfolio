@@ -93,6 +93,11 @@ export function Journal() {
                     {note.excerpt}
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {!tag && i === 0 && (
+                      <span className="kanji rotate-[-2deg] border border-vermilion/60 bg-vermilion/10 px-1.5 py-0.5 text-[0.6rem] text-vermilion">
+                        最新 latest
+                      </span>
+                    )}
                     {note.tags.map((t) => (
                       <button
                         key={t}

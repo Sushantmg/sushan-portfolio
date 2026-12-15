@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Kamon } from "@/components/Kamon";
+import { ArrowUpRight } from "lucide-react";
+import { SubpageHeader } from "@/components/SubpageHeader";
 import { notes, noteReadTime, noteSlug } from "@/lib/data";
 import { RSS_ALTERNATE, siteUrl } from "@/lib/site";
 
@@ -106,22 +106,7 @@ export default function JournalIndexPage() {
         }}
       />
 
-      <header className="relative z-10 border-b border-line">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-2">
-            <Kamon className="h-8 w-8 text-acid" />
-            <span className="font-display text-xl font-bold italic text-ink">
-              sushan<span className="text-acid">.</span>
-            </span>
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[0.68rem] text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542] active:translate-y-0 active:shadow-none"
-          >
-            <ArrowLeft className="h-3 w-3" /> back home
-          </Link>
-        </div>
-      </header>
+      <SubpageHeader backHref="/" backLabel="back home" />
 
       <div className="relative z-10 mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
         <nav aria-label="Breadcrumb" className="label flex items-center gap-2 text-muted">

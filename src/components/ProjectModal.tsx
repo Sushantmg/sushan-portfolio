@@ -29,11 +29,19 @@ export function ProjectModal({
   onClose,
   onPrev,
   onNext,
+  index,
+  total,
+  prevLabel,
+  nextLabel,
 }: {
   project: Project | null;
   onClose: () => void;
   onPrev?: () => void;
   onNext?: () => void;
+  index?: number;
+  total?: number;
+  prevLabel?: string;
+  nextLabel?: string;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -142,6 +150,14 @@ export function ProjectModal({
                   ) : (
                     <span className="label text-muted">/ case</span>
                   )}
+                  {typeof index === "number" && total ? (
+                    <span className="font-mono text-[0.65rem] text-muted">
+                      <span className="text-acid">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>{" "}
+                      / {String(total).padStart(2, "0")}
+                    </span>
+                  ) : null}
                 </div>
                 <h3 className="font-display mt-2 text-balance text-3xl font-semibold text-ink">
                   {project.name}
@@ -152,7 +168,12 @@ export function ProjectModal({
                 {onPrev && (
                   <button
                     onClick={onPrev}
-                    aria-label="Previous project"
+                    aria-label={
+                      prevLabel
+                        ? `Previous project: ${prevLabel}`
+                        : "Previous project"
+                    }
+                    title={prevLabel ? `prev: ${prevLabel}` : undefined}
                     className="grid h-9 w-9 place-items-center border border-line text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542]"
                   >
                     <ChevronLeft className="h-4 w-4" />
@@ -161,7 +182,10 @@ export function ProjectModal({
                 {onNext && (
                   <button
                     onClick={onNext}
-                    aria-label="Next project"
+                    aria-label={
+                      nextLabel ? `Next project: ${nextLabel}` : "Next project"
+                    }
+                    title={nextLabel ? `next: ${nextLabel}` : undefined}
                     className="grid h-9 w-9 place-items-center border border-line text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542]"
                   >
                     <ChevronRight className="h-4 w-4" />

@@ -34,6 +34,12 @@ body {
   overflow-x: hidden;
 }
 
+/* Avoid widowed single words on the last line of paragraphs. */
+p,
+li {
+  text-wrap: pretty;
+}
+
 :focus-visible {
   outline: 2px dashed #c7f542;
   outline-offset: 3px;
