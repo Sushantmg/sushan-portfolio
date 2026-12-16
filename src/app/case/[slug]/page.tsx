@@ -188,6 +188,23 @@ export default async function CasePage({
           {project.description}
         </p>
 
+        <div className="mt-6 flex flex-wrap gap-2 font-mono text-[0.65rem] text-muted">
+          <span className="border border-line bg-carbon-2 px-2.5 py-1">
+            case{" "}
+            <span className="text-acid">
+              {String(index + 1).padStart(2, "0")}
+            </span>{" "}
+            / {String(projects.length).padStart(2, "0")}
+          </span>
+          <span className="border border-line bg-carbon-2 px-2.5 py-1">
+            <span className="text-acid">{project.tags.length}</span> stack items
+          </span>
+          <span className="border border-line bg-carbon-2 px-2.5 py-1">
+            <span className="text-acid">{project.highlights.length}</span>{" "}
+            highlights
+          </span>
+        </div>
+
         <div className="mt-8">
           <CaseActions
             title={`${project.name} · case file`}

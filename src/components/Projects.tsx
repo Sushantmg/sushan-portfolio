@@ -223,6 +223,7 @@ export function Projects() {
               <TiltCard intensity={6} className="h-full">
                 <button
                   type="button"
+                  data-cursor-label="view case"
                   onClick={() => open(project)}
                   className="shine group relative flex h-full w-full cursor-pointer flex-col border border-line bg-carbon text-left transition-all duration-300 hover:-translate-y-1 hover:border-acid/60 hover:shadow-[6px_6px_0_0_#c7f542]"
                 >

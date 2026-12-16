@@ -320,6 +320,12 @@ select:-webkit-autofill {
   transform-origin: 50% 50%;
   animation: petal-tumble var(--tumble, 4s) ease-in-out var(--delay, 0s) infinite;
 }
+/* Toggled by Petals.tsx while the tab is hidden — no point animating
+   falling petals nobody can see (and it saves battery). */
+.petals-paused .petal,
+.petals-paused .petal svg {
+  animation-play-state: paused;
+}
 
 @keyframes branch-sway {
   0%,

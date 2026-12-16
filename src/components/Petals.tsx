@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useState, type CSSProperties } from "react";
 
 const PATHS = [
   "M16 4 C12 4 8.5 6 7 10 C5.5 14 5 18 7.5 23 C9.5 27 12.5 29 16 30 C19.5 29 22.5 27 24.5 23 C27 18 26.5 14 25 10 C23.5 6 20 4 16 4 Z",
@@ -69,10 +71,20 @@ function PetalShape({ uid, shape }: { uid: string; shape: number }) {
 }
 
 export function Petals() {
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const onVisibility = () => setPaused(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-30 overflow-hidden"
+      className={`pointer-events-none fixed inset-0 z-30 overflow-hidden ${
+        paused ? "petals-paused" : ""
+      }`}
     >
       {PETALS.map((p) => (
         <span

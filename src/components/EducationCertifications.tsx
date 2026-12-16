@@ -133,6 +133,7 @@ export function EducationCertifications() {
                   {cert.image ? (
                     <button
                       type="button"
+                      data-cursor-label="zoom"
                       onClick={() => setActive(cert)}
                       className="group relative flex flex-col overflow-hidden border border-line bg-carbon-2 text-left transition-all duration-300 hover:border-acid hover:hard-shadow-sm"
                       aria-label={`View ${cert.title} certificate`}

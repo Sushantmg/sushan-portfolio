@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useEffect, useSyncExternalStore } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const mediaQuery = "(pointer: fine)";
 function subscribe(cb: () => void) {
@@ -21,6 +21,7 @@ export function CustomCursor() {
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const hover = useMotionValue(0);
+  const [label, setLabel] = useState<string | null>(null);
   const sx = useSpring(x, { stiffness: 350, damping: 32, mass: 0.4 });
   const sy = useSpring(y, { stiffness: 350, damping: 32, mass: 0.4 });
 
@@ -35,6 +36,10 @@ export function CustomCursor() {
       const t = e.target as HTMLElement;
       const interactive = t.closest("a, button, input, textarea, select, [role=button]");
       hover.set(interactive ? 1 : 0);
+      // Elements can opt into a cursor hint with data-cursor-label="…"
+      // (project cards, the hero photo, certificate thumbnails).
+      const labelled = t.closest<HTMLElement>("[data-cursor-label]");
+      setLabel(labelled?.dataset.cursorLabel ?? null);
     };
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseover", onOver);
@@ -58,6 +63,20 @@ export function CustomCursor() {
           className="absolute inset-0 rounded-full bg-acid/20"
           style={{ scale: hover }}
         />
+        <AnimatePresence>
+          {label && (
+            <motion.span
+              key={label}
+              initial={{ opacity: 0, x: -4 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -4 }}
+              transition={{ duration: 0.16 }}
+              className="glass-panel absolute left-full top-1/2 ml-2.5 -translate-y-1/2 whitespace-nowrap border border-acid/60 px-2 py-1 font-mono text-[0.58rem] font-bold uppercase tracking-wider text-acid"
+            >
+              {label}
+            </motion.span>
+          )}
+        </AnimatePresence>
       </motion.div>
       <motion.div
         aria-hidden

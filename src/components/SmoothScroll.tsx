@@ -10,6 +10,9 @@ export function SmoothScroll() {
       lerp: 0.09,
       wheelMultiplier: 1,
       touchMultiplier: 1.4,
+      // Route in-page anchor clicks (#about, #projects, …) through Lenis
+      // so they ease like wheel scrolling instead of jumping/nativing.
+      anchors: true,
     });
     let raf = 0;
     const tick = (time: number) => {

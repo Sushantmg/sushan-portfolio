@@ -1,4 +1,5 @@
 import Link from "next/link";
+import packageJson from "../../package.json";
 import { latestNoteDate, profile } from "@/lib/data";
 import { Kamon } from "./Kamon";
 import { LiveClock } from "./LiveClock";
@@ -43,6 +44,9 @@ export function Footer() {
           <span className="ml-2 inline-flex items-center gap-1.5 text-acid">
             <span className="h-1 w-1 animate-pulse bg-acid" />
             <LiveClock timeZone="Asia/Kathmandu" />
+          </span>
+          <span className="border border-line px-1.5 py-0.5 text-[0.58rem] text-muted">
+            v{packageJson.version}
           </span>
         </p>
         <p className="flex items-center gap-2 font-mono text-[0.65rem] text-muted">

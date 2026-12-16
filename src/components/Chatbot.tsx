@@ -385,7 +385,7 @@ export function Chatbot() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ delay: 0, duration: 0.35 }}
-            className="fixed bottom-[5.5rem] right-5 z-[45] w-56 border border-acid/40 bg-carbon-2 p-3 font-mono text-[0.7rem] leading-relaxed text-ink shadow-xl sm:right-6"
+            className="fixed bottom-[10rem] right-4 z-[45] w-56 border border-acid/40 bg-carbon-2 p-3 font-mono text-[0.7rem] leading-relaxed text-ink shadow-xl sm:right-6 lg:bottom-[5.5rem]"
           >
             <p className="text-acid">{"//"} hi — it&apos;s me, a bot</p>
             <p className="mt-1.5 text-muted">
@@ -407,7 +407,7 @@ export function Chatbot() {
           if (!open) setTimeout(() => inputRef.current?.focus(), 200);
         }}
         aria-label={open ? "Close chat" : "Chat with the Sushan bot"}
-        className={`fixed bottom-5 right-5 z-50 flex h-14 items-center gap-2.5 border px-4 font-mono text-xs font-bold uppercase tracking-widest transition-all duration-200 ${
+        className={`fixed bottom-[5.75rem] right-4 z-50 flex h-14 items-center gap-2.5 border px-4 font-mono text-xs font-bold uppercase tracking-widest transition-all duration-200 sm:right-6 lg:bottom-5 ${
           open
             ? "border-line bg-carbon text-ink hover:border-acid hover:text-acid"
             : "hard-shadow-sm border-acid bg-acid text-carbon hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#ece9de] active:translate-y-0 active:shadow-[2px_2px_0_0_#ece9de]"
@@ -446,7 +446,7 @@ export function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-24 right-4 z-50 flex h-[min(34rem,calc(100dvh-7.5rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden border border-acid/30 bg-carbon shadow-[6px_6px_0_0_#c7f542] sm:right-6"
+            className="fixed bottom-[10rem] right-4 z-50 flex h-[min(34rem,calc(100dvh-11.5rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden border border-acid/30 bg-carbon shadow-[6px_6px_0_0_#c7f542] sm:right-6 lg:bottom-24 lg:h-[min(34rem,calc(100dvh-7.5rem))]"
             data-chat-panel="true"
             role="dialog"
             aria-label={`Chat with ${botMeta.name}`}

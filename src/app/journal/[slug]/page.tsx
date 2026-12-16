@@ -69,6 +69,11 @@ export default async function JournalPostPage({
 
   const url = siteUrl(`/journal/${slug}`);
   const relatedProjects = projectsForNote(note);
+  const wordCount = note.body
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -172,6 +177,17 @@ export default async function JournalPostPage({
           ))}
           <span className="font-mono text-[0.65rem] text-muted">
             {noteReadTime(note)} min read
+          </span>
+          <span aria-hidden className="text-line">
+            /
+          </span>
+          <span className="font-mono text-[0.65rem] text-muted">
+            <span className="text-acid">
+              {wordCount >= 1000
+                ? `~${(wordCount / 1000).toFixed(1)}k`
+                : wordCount}
+            </span>{" "}
+            words
           </span>
         </div>
 

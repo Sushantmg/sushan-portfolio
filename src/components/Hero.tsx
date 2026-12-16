@@ -452,6 +452,7 @@ export function Hero() {
                 <div className="pointer-events-none absolute -inset-2 -z-10 border border-acid/60" />
                 <button
                   type="button"
+                  data-cursor-label="expand"
                   onClick={() => setPhotoOpen(true)}
                   aria-label="View full photo"
                   className="relative block aspect-[9/16] w-full cursor-zoom-in overflow-hidden border border-line bg-carbon-2"

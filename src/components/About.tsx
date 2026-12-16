@@ -11,10 +11,10 @@ const stats = [
 ];
 
 const focuses = [
-  { title: "AI & LLM engineering", desc: "RAG pipelines, MCP tooling, and agents shipped in real products." },
-  { title: "Scalable web platforms", desc: "Multi-service MERN & Next.js architectures with clean system design." },
-  { title: "Security-first systems", desc: "JWT auth, sessions, and strict file-boundary models by default." },
-  { title: "Fast, human UI", desc: "Interfaces that feel obvious — backed by performance discipline." },
+  { title: "AI & LLM engineering", desc: "RAG pipelines, MCP tooling, and agents shipped in real products.", href: "#projects" },
+  { title: "Scalable web platforms", desc: "Multi-service MERN & Next.js architectures with clean system design.", href: "#experience" },
+  { title: "Security-first systems", desc: "JWT auth, sessions, and strict file-boundary models by default.", href: "#skills" },
+  { title: "Fast, human UI", desc: "Interfaces that feel obvious — backed by performance discipline.", href: "#contact" },
 ];
 
 export function About() {
@@ -83,7 +83,10 @@ export function About() {
         <div className="mt-16 grid gap-0 sm:grid-cols-2 lg:grid-cols-4">
           {focuses.map((f, i) => (
             <Reveal key={f.title} delay={i * 0.08}>
-              <div className="group relative h-full overflow-hidden border border-line p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-carbon-2 hover:shadow-[inset_0_-2px_0_0_#c7f542]">
+              <a
+                href={f.href}
+                aria-label={`${f.title} — jump to section`}
+                className="group relative block h-full overflow-hidden border border-line p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-carbon-2 hover:shadow-[inset_0_-2px_0_0_#c7f542]">
                 <span
                   aria-hidden
                   className="font-display pointer-events-none absolute -bottom-3 right-3 text-6xl font-bold text-ink/[0.05] transition-colors duration-300 group-hover:text-acid/15"
@@ -98,7 +101,7 @@ export function About() {
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {f.desc}
                 </p>
-              </div>
+              </a>
             </Reveal>
           ))}
         </div>

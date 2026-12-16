@@ -235,6 +235,20 @@ export function ContactForm() {
           <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </button>
       </div>
+      {status === "sent" && (
+        <button
+          type="button"
+          onClick={() => {
+            setName("");
+            setEmail("");
+            setMessage("");
+            reset();
+          }}
+          className="mt-3 inline-flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-[0.65rem] text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542]"
+        >
+          <span aria-hidden>↺</span> write another message
+        </button>
+      )}
     </form>
   );
 }
