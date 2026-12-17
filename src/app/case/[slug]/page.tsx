@@ -64,6 +64,9 @@ export default async function CasePage({
   if (!project) notFound();
 
   const index = projects.findIndex((p) => p.name === project.name);
+  const prevProject =
+    projects[(index - 1 + projects.length) % projects.length];
+  const nextProject = projects[(index + 1) % projects.length];
   const related = projects
     .filter((p) => p.name !== project.name)
     .map((p) => ({
@@ -348,29 +351,39 @@ export default async function CasePage({
 
         <nav
           aria-label="Case navigation"
-          className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6"
+          className="mt-10 grid gap-4 border-t border-line pt-6 sm:grid-cols-2"
         >
           <Link
-            href={`/case/${projectSlug(projects[(index - 1 + projects.length) % projects.length].name)}`}
-            aria-label={`Previous case: ${projects[(index - 1 + projects.length) % projects.length].name}`}
-            className="group inline-flex max-w-[45%] items-center gap-2 font-mono text-[0.7rem] text-muted transition-colors hover:text-acid"
+            href={`/case/${projectSlug(prevProject.name)}`}
+            aria-label={`Previous case: ${prevProject.name}`}
+            className="group flex items-start gap-3 border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
           >
-            <ArrowLeft className="h-3 w-3 shrink-0" />
-            <span className="truncate">
-              <span className="text-muted/70">prev / </span>
-              {projects[(index - 1 + projects.length) % projects.length].name}
+            <ArrowLeft className="mt-1 h-4 w-4 shrink-0 text-muted transition-all duration-300 group-hover:-translate-x-0.5 group-hover:text-acid" />
+            <span className="min-w-0">
+              <span className="label block text-muted">prev case</span>
+              <span className="font-display mt-1.5 block truncate text-lg font-semibold text-ink transition-colors group-hover:text-acid">
+                {prevProject.name}
+              </span>
+              <span className="label mt-1 block truncate text-muted">
+                {prevProject.tagline}
+              </span>
             </span>
           </Link>
           <Link
-            href={`/case/${projectSlug(projects[(index + 1) % projects.length].name)}`}
-            aria-label={`Next case: ${projects[(index + 1) % projects.length].name}`}
-            className="group inline-flex max-w-[45%] items-center gap-2 text-right font-mono text-[0.7rem] text-muted transition-colors hover:text-acid"
+            href={`/case/${projectSlug(nextProject.name)}`}
+            aria-label={`Next case: ${nextProject.name}`}
+            className="group flex items-start justify-end gap-3 border border-line bg-carbon-2 p-4 text-right transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542] sm:flex-row-reverse"
           >
-            <span className="truncate">
-              <span className="text-muted/70">{projects[(index + 1) % projects.length].name} / </span>
-              next
+            <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-acid" />
+            <span className="min-w-0">
+              <span className="label block text-muted">next case</span>
+              <span className="font-display mt-1.5 block truncate text-lg font-semibold text-ink transition-colors group-hover:text-acid">
+                {nextProject.name}
+              </span>
+              <span className="label mt-1 block truncate text-muted">
+                {nextProject.tagline}
+              </span>
             </span>
-            <ArrowUpRight className="h-3 w-3 shrink-0" />
           </Link>
         </nav>
       </article>

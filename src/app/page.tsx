@@ -188,9 +188,11 @@ export default function Home() {
         <Karesansui />
         <About />
         <Experience />
+        <Karesansui />
         <Skills />
         <Projects />
         <Journal />
+        <Karesansui />
         <EducationCertifications />
         <Contact />
       </main>

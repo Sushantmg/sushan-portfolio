@@ -450,6 +450,19 @@ select:-webkit-autofill {
     inset 0 0 0 5px rgba(236, 233, 222, 0.045);
 }
 
+/* Section hairlines fade acid → line → vermilion instead of one flat
+   colour; only renders where a section already draws a border. */
+section[id] {
+  border-image-source: linear-gradient(
+    to right,
+    rgba(199, 245, 66, 0.4),
+    #2a2e26 30%,
+    #2a2e26 72%,
+    rgba(255, 106, 68, 0.3)
+  );
+  border-image-slice: 1;
+}
+
 @media print {
   @page {
     margin: 0.6cm;
@@ -507,5 +520,15 @@ select:-webkit-autofill {
   }
   .cv-block {
     break-inside: avoid;
+  }
+  /* The dark theme's light text would vanish on white paper — force
+     ink-on-transparent everywhere (the CV sheet is already light). */
+  *,
+  *::before,
+  *::after {
+    color: #171a14 !important;
+    border-color: #d8d5c4 !important;
+    background-color: transparent !important;
+    background-image: none !important;
   }
 }

@@ -13,6 +13,8 @@ const groups: { kanji: string; label: string; items: [string, string][] }[] = [
     items: [
       ["⌘K", "command palette — jump anywhere"],
       ["⌘J", "open chat"],
+      ["/", "focus the skills search"],
+      ["t", "back to top"],
       ["?", "this cheatsheet"],
       ["esc", "close any overlay"],
     ],
@@ -66,6 +68,15 @@ export function Shortcuts({ trigger }: { trigger?: ReactNode }) {
       if (e.key === "?") {
         e.preventDefault();
         setOpen((v) => !v);
+      }
+      if ((e.key === "t" || e.key === "T") && !e.metaKey && !e.ctrlKey) {
+        const overlayOpen =
+          document.querySelector('[role="dialog"]') !== null ||
+          document.querySelector("[data-chat-panel]") !== null;
+        if (!overlayOpen) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       }
       if (e.key === "Escape") setOpen(false);
 

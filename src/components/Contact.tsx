@@ -1,4 +1,4 @@
-import { FileText, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, FileText, Mail, MapPin, Phone } from "lucide-react";
 import { profile } from "@/lib/data";
 import { ContactForm } from "./ContactForm";
 import { CopyEmail } from "./CopyEmail";
@@ -107,6 +107,12 @@ export function Contact() {
                       className="group relative flex flex-col items-center justify-center gap-3 overflow-hidden bg-carbon p-5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-carbon-2 hover:shadow-[inset_0_-2px_0_0_#c7f542]"
                     >
                       <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-acid/0 transition-colors duration-300 group-hover:bg-acid/40" />
+                      {isExternal && (
+                        <ArrowUpRight
+                          aria-hidden
+                          className="absolute right-3 top-3 h-3.5 w-3.5 text-acid opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                        />
+                      )}
                       <link.icon className="h-6 w-6 text-muted transition-all duration-300 group-hover:scale-110 group-hover:text-acid" />
                       <span className="label text-muted transition-colors duration-300 group-hover:text-ink">
                         {link.label}

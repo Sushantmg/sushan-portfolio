@@ -39,8 +39,12 @@ export function Skills() {
   const groups = skillGroups
     .map((group) => ({
       ...group,
+      // Matching the group label ("frontend", "devops"…) shows the
+      // whole group instead of nothing — it reads as a category jump.
       skills: q
-        ? group.skills.filter((s) => s.toLowerCase().includes(q))
+        ? group.label.toLowerCase().includes(q)
+          ? group.skills
+          : group.skills.filter((s) => s.toLowerCase().includes(q))
         : group.skills,
     }))
     .filter((group) => group.skills.length > 0);
@@ -72,6 +76,7 @@ export function Skills() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="search the toolkit — try “react” or “rag”…"
               aria-label="Search skills"
+              aria-keyshortcuts="/"
               className="w-full bg-transparent font-mono text-sm text-ink caret-acid placeholder:text-muted focus:outline-none"
             />
             {query ? (

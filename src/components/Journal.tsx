@@ -56,7 +56,8 @@ export function Journal() {
                   : "border-line text-muted hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542]"
               }`}
             >
-              {t.toLowerCase()}
+              {t.toLowerCase()} ·{" "}
+              {notes.filter((n) => n.tags.includes(t)).length}
             </button>
           ))}
         </div>

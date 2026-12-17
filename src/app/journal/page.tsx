@@ -155,7 +155,7 @@ export default function JournalIndexPage() {
             {tags.map(([tag, count]) => (
               <li
                 key={tag}
-                className="border border-line bg-carbon-2 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-muted"
+                className="border border-line bg-carbon-2 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-muted transition-colors duration-200 hover:border-acid/60 hover:text-acid"
               >
                 {tag.toLowerCase()}{" "}
                 <span className="text-acid">{count}</span>

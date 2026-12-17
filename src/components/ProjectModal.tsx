@@ -45,6 +45,28 @@ export function ProjectModal({
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  // Horizontal swipe on non-interactive areas steps through projects —
+  // the touch equivalent of the ←/→ keys. Vertical scrolls and taps on
+  // links/buttons are untouched (guarded by the closest() check).
+  const onTouchStart = (e: React.TouchEvent) => {
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    const t = e.touches[0];
+    touchStart.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) onNext?.();
+      else onPrev?.();
+    }
+  };
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -134,6 +156,8 @@ export function ProjectModal({
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
             className="relative max-h-full w-full max-w-2xl overflow-hidden border border-acid/30 bg-carbon-2 shadow-[8px_8px_0_0_#c7f542]"
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
             ref={panelRef}
             role="dialog"
             aria-modal="true"
@@ -302,6 +326,7 @@ export function ProjectModal({
                 </button>
                 <span className="text-acid">
                   {onPrev || onNext ? "← → navigate · " : ""}esc close
+                  <span className="sm:hidden"> · swipe ← →</span>
                 </span>
               </span>
             </div>

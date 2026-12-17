@@ -6,8 +6,12 @@ const ROWS = [
 
 export function Karesansui() {
   return (
-    <div aria-hidden className="pointer-events-none flex justify-center py-3 lg:pl-16">
-      <svg width="196" height="32" viewBox="0 0 196 32" className="opacity-70">
+    <div aria-hidden className="pointer-events-none flex justify-center px-5 py-3 lg:pl-16">
+      <svg
+        viewBox="0 0 196 32"
+        preserveAspectRatio="xMidYMid meet"
+        className="mask-fade-x h-auto w-full max-w-xl opacity-70"
+      >
         <g fill="none" stroke="#2a2e26" strokeWidth="1">
           {ROWS.map((d, i) => (
             <path key={i} d={d} />

@@ -38,6 +38,7 @@ const TERMINAL_COMMANDS = [
 
 function TerminalCard() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [runId, setRunId] = useState(0);
   const [typedCmd, setTypedCmd] = useState("");
   const [typedResp, setTypedResp] = useState("");
   const active = TERMINAL_COMMANDS[activeIdx];
@@ -68,7 +69,8 @@ function TerminalCard() {
       clearTimeout(respDelay);
       if (respTimer) clearInterval(respTimer);
     };
-  }, [activeIdx, active.cmd, active.response]);
+    // runId lets re-clicking the active command replay the typing.
+  }, [activeIdx, active.cmd, active.response, runId]);
 
   return (
     <div
@@ -110,7 +112,10 @@ function TerminalCard() {
           <button
             key={c.cmd}
             type="button"
-            onClick={() => setActiveIdx(i)}
+            onClick={() => {
+              setActiveIdx(i);
+              setRunId((n) => n + 1);
+            }}
             aria-pressed={i === activeIdx}
             aria-label={`Run ${c.cmd} in terminal`}
             className={`border px-2 py-1 font-mono text-[0.65rem] transition-all duration-200 ${
@@ -328,6 +333,7 @@ export function Hero() {
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </Magnetic>
+              <Magnetic>
               <a
                 href="#contact"
                 className="group inline-flex items-center gap-2 border border-line bg-carbon-2 px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[4px_4px_0_0_#c7f542] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
@@ -335,6 +341,8 @@ export function Hero() {
                 Get in touch
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
+              </Magnetic>
+              <Magnetic>
               <Link
                 href="/cv"
                 className="group inline-flex items-center gap-2 border border-line bg-carbon-2 px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[4px_4px_0_0_#c7f542] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
@@ -342,6 +350,7 @@ export function Hero() {
                 Résumé
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
+              </Magnetic>
               <div className="ml-1 hidden items-center gap-3 sm:flex">
                 <a
                   href={profile.github}

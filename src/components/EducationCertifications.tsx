@@ -28,6 +28,32 @@ export function EducationCertifications() {
     [filter],
   );
 
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const stepCert = (dir: 1 | -1) => {
+    if (!active) return;
+    const i = visibleCerts.findIndex((c) => c.title === active.title);
+    if (i === -1) return;
+    setActive(
+      visibleCerts[(i + dir + visibleCerts.length) % visibleCerts.length],
+    );
+  };
+  const onTouchStart = (e: React.TouchEvent) => {
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    const t = e.touches[0];
+    touchStart.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      stepCert(dx < 0 ? 1 : -1);
+    }
+  };
+
   useEffect(() => {
     if (!active) return;
     const onKey = (e: KeyboardEvent) => {
@@ -226,6 +252,8 @@ export function EducationCertifications() {
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="relative max-h-full w-full max-w-3xl overflow-hidden border border-line bg-carbon-2"
               onClick={(e) => e.stopPropagation()}
+              onTouchStart={onTouchStart}
+              onTouchEnd={onTouchEnd}
               ref={lightboxRef}
               role="dialog"
               aria-modal="true"
@@ -298,6 +326,7 @@ export function EducationCertifications() {
               <div className="flex items-center justify-between border-t border-line px-4 py-2 font-mono text-[0.62rem] text-muted">
                 <span>
                   <span className="text-acid">← →</span> browse certificates
+                  <span className="sm:hidden"> · swipe</span>
                 </span>
                 <span>
                   <span className="text-acid">esc</span> close
