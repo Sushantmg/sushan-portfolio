@@ -152,7 +152,7 @@ export default async function CasePage({
 
       <SubpageHeader backHref="/#projects" backLabel="all projects" />
 
-      <article className="relative z-10 mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+      <article className="page-in relative z-10 mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
         <span
           aria-hidden
           className="font-display pointer-events-none absolute right-2 top-6 -z-10 hidden select-none text-[9rem] font-bold leading-none text-ink/[0.05] sm:block"

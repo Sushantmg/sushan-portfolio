@@ -108,7 +108,7 @@ export default function JournalIndexPage() {
 
       <SubpageHeader backHref="/" backLabel="back home" />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+      <div className="page-in relative z-10 mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
         <nav aria-label="Breadcrumb" className="label flex items-center gap-2 text-muted">
           <Link href="/" className="transition-colors hover:text-acid">
             home

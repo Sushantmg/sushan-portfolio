@@ -28,6 +28,13 @@ export function EducationCertifications() {
     [filter],
   );
 
+  const certCounts = {
+    all: certifications.length,
+    anthropic: certifications.filter((c) => c.issuerIcon === "anthropic")
+      .length,
+    local: certifications.filter((c) => c.issuerIcon !== "anthropic").length,
+  };
+
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const stepCert = (dir: 1 | -1) => {
     if (!active) return;
@@ -145,7 +152,7 @@ export function EducationCertifications() {
                       : "border-line text-muted hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542]"
                   }`}
                 >
-                  {f}
+                  {f} · {certCounts[f]}
                 </button>
               ))}
               <span className="label ml-auto self-center text-muted">

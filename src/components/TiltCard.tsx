@@ -25,6 +25,14 @@ export function TiltCard({
   const transform = useMotionTemplate`perspective(900px) rotateX(${srx}deg) rotateY(${sry}deg)`;
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Tilting is a fine-pointer garnish — skip it on touch devices and
+    // for reduced-motion users (the card simply stays flat).
+    if (
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce), (pointer: coarse)",
+      ).matches
+    )
+      return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const px = (e.clientX - rect.left) / rect.width - 0.5;

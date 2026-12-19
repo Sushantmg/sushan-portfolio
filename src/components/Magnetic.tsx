@@ -19,6 +19,12 @@ export function Magnetic({
   const sy = useSpring(y, { stiffness: 220, damping: 16 });
 
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce), (pointer: coarse)",
+      ).matches
+    )
+      return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     x.set((e.clientX - (rect.left + rect.width / 2)) * strength);

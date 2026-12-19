@@ -7,6 +7,25 @@ import { profile } from "@/lib/data";
 const MAX = 600;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const TOPICS = [
+  {
+    label: "internship",
+    starter: "Hi Sushan — I'm reaching out about an internship opportunity. ",
+  },
+  {
+    label: "freelance project",
+    starter: "Hi Sushan — I have a project in mind: ",
+  },
+  {
+    label: "collaboration",
+    starter: "Hi Sushan — I'd love to collaborate on ",
+  },
+  {
+    label: "just saying hi",
+    starter: "Hi Sushan — just wanted to say ",
+  },
+];
+
 type ErrorField = "email" | "message" | null;
 
 function errorMessageForCode(code?: string) {
@@ -170,6 +189,32 @@ export function ContactForm() {
           errorField === "email" ? "border-vermilion" : "border-line"
         }`}
         />
+      </div>
+      <div className="mt-5 border-l-2 border-transparent pl-3">
+        <p className="label text-muted">
+          / quick start <span className="text-muted">(optional)</span>
+        </p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {TOPICS.map((topic) => (
+            <button
+              key={topic.label}
+              type="button"
+              onClick={() => {
+                if (status !== "idle" && status !== "sending") reset();
+                setMessage((prev) =>
+                  prev.trim()
+                    ? `${prev.replace(/\s+$/, "")} ${topic.starter}`
+                    : topic.starter,
+                );
+                document.getElementById("cn-message")?.focus();
+              }}
+              aria-label={`Start message about ${topic.label}`}
+              className="border border-line bg-carbon px-2.5 py-1 font-mono text-[0.65rem] text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[2px_2px_0_0_#c7f542]"
+            >
+              {topic.label}
+            </button>
+          ))}
+        </div>
       </div>
       <div
         className={`mt-5 border-l-2 pl-3 transition-colors duration-200 focus-within:border-acid ${

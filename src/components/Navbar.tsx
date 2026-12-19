@@ -278,11 +278,40 @@ export function Navbar() {
                   <a
                     href="#contact"
                     onClick={() => setOpen(false)}
-                    className="mt-4 mb-2 inline-flex items-center justify-center gap-2 bg-acid px-6 py-3 text-sm font-bold text-carbon shadow-[4px_4px_0_0_#ece9de] transition-all duration-200 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                    className="mt-4 inline-flex items-center justify-center gap-2 bg-acid px-6 py-3 text-sm font-bold text-carbon shadow-[4px_4px_0_0_#ece9de] transition-all duration-200 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
                   >
                     Get in touch
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
+                  <div className="mb-2 mt-3 flex items-center justify-center gap-3">
+                    <a
+                      href={profile.github}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label="GitHub (opens in a new tab)"
+                      title="GitHub — opens in a new tab"
+                      className="grid h-10 w-10 place-items-center border border-line text-muted transition-all duration-200 hover:border-acid hover:text-acid"
+                    >
+                      <GitHubIcon className="h-4 w-4" />
+                    </a>
+                    <a
+                      href={profile.linkedin}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label="LinkedIn (opens in a new tab)"
+                      title="LinkedIn — opens in a new tab"
+                      className="grid h-10 w-10 place-items-center border border-line text-muted transition-all duration-200 hover:border-acid hover:text-acid"
+                    >
+                      <LinkedInIcon className="h-4 w-4" />
+                    </a>
+                    <a
+                      href={`mailto:${profile.email}`}
+                      aria-label={`Email ${profile.email}`}
+                      className="inline-flex h-10 items-center border border-line px-3 font-mono text-[0.65rem] text-muted transition-all duration-200 hover:border-acid hover:text-acid"
+                    >
+                      email
+                    </a>
+                  </div>
                 </nav>
               </motion.div>
             )}

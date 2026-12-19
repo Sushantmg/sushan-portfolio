@@ -141,7 +141,15 @@ export function Skills() {
                     />
                     <div className="flex items-baseline justify-between">
                       <h3 className="label text-acid">
-                        {group.label}
+                        <button
+                          type="button"
+                          onClick={() => setQuery(group.label)}
+                          aria-label={`Filter to ${group.label} skills`}
+                          title={`Filter to ${group.label}`}
+                          className="cursor-pointer transition-colors hover:text-ink"
+                        >
+                          {group.label}
+                        </button>
                         <span className="ml-2 text-muted">
                           · {group.skills.length}
                         </span>
@@ -152,13 +160,17 @@ export function Skills() {
                     </div>
                     <div className="mt-5 flex flex-wrap gap-2">
                       {group.skills.map((skill) => (
-                        <span
+                        <button
                           key={skill}
-                          className="flex items-center gap-1.5 border border-line bg-carbon px-2.5 py-1.5 text-sm text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[2px_2px_0_0_#c7f542]"
+                          type="button"
+                          onClick={() => setQuery(skill)}
+                          aria-label={`Filter skills by ${skill}`}
+                          title={`Filter by ${skill}`}
+                          className="flex cursor-pointer items-center gap-1.5 border border-line bg-carbon px-2.5 py-1.5 text-sm text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[2px_2px_0_0_#c7f542]"
                         >
                           <SkillIcon skill={skill} className="h-4 w-4 shrink-0 text-muted transition-colors duration-200 group-hover:text-acid" />
                           {skill}
-                        </span>
+                        </button>
                       ))}
                     </div>
                     {proof.length > 0 && (

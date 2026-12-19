@@ -22,6 +22,7 @@ import {
   SiTailwindcss,
   SiTypescript,
   SiVercel,
+  SiVite,
 } from "react-icons/si";
 import { DiAws, DiJava } from "react-icons/di";
 import {
@@ -29,6 +30,7 @@ import {
   Code2,
   Database,
   GraduationCap,
+  HardDrive,
   KeyRound,
   Layers,
   Network,
@@ -87,6 +89,14 @@ const map: Record<string, Icon> = {
   "Vector Embeddings": Layers,
   "MCP Chat & Sampling": Plug,
   MERN: Database,
+  Vite: SiVite,
+  "React 19": SiReact,
+  React19: SiReact,
+  CSS3: SiCss,
+  "Context API": Braces,
+  localStorage: HardDrive,
+  Tailwind: SiTailwindcss,
+  Express: SiExpress,
 };
 
 const fallback: Icon = Terminal;
@@ -97,6 +107,21 @@ const issuerMap: Record<string, Icon> = {
   codeit: Code2,
 };
 
+function resolveKey(skill: string): string | null {
+  if (map[skill]) return skill;
+  // Project tags carry versions and flavour ("React 19", "CSS3",
+  // "Prisma ORM") — fall back to the base technology's icon.
+  const base = skill.replace(/\s*\d+(\.\d+)*$/, "").trim();
+  if (map[base]) return base;
+  return (
+    Object.keys(map).find(
+      (key) =>
+        skill.toLowerCase().startsWith(key.toLowerCase()) ||
+        key.toLowerCase().startsWith(skill.toLowerCase()),
+    ) ?? null
+  );
+}
+
 export function SkillIcon({
   skill,
   className,
@@ -104,7 +129,8 @@ export function SkillIcon({
   skill: string;
   className?: string;
 }) {
-  const Icon = map[skill] ?? fallback;
+  const key = resolveKey(skill);
+  const Icon = (key ? map[key] : undefined) ?? fallback;
   return <Icon className={className} aria-hidden={true} focusable="false" />;
 }
 

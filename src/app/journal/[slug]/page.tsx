@@ -74,6 +74,12 @@ export default async function JournalPostPage({
     .trim()
     .split(/\s+/)
     .filter(Boolean).length;
+  // Entry tags are disjoint across the log, so "related" here means
+  // most-recent other entries rather than shared tags.
+  const relatedNotes = [...notes]
+    .filter((n) => n.title !== note.title)
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 2);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -144,7 +150,7 @@ export default async function JournalPostPage({
         containerClass="max-w-3xl"
       />
 
-      <article className="relative z-10 mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+      <article className="page-in relative z-10 mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
         <nav aria-label="Breadcrumb" className="label flex items-center gap-2 text-muted">
           <Link href="/" className="transition-colors hover:text-acid">
             home
@@ -203,11 +209,38 @@ export default async function JournalPostPage({
           {note.excerpt}
         </p>
 
+        {note.body.length > 2 && (
+          <nav
+            aria-label="In this note"
+            className="mt-10 border border-line bg-carbon-2 p-5 shadow-[4px_4px_0_0_rgba(199,245,66,0.18)]"
+          >
+            <p className="label text-acid">/ in this note</p>
+            <ol className="mt-3 space-y-2">
+              {note.body.map((paragraph, i) => (
+                <li key={i}>
+                  <a
+                    href={`#note-p-${i + 1}`}
+                    className="group flex items-baseline gap-3 text-sm text-muted transition-colors hover:text-ink"
+                  >
+                    <span className="font-mono text-[0.65rem] text-acid">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="truncate font-mono text-[0.78rem] group-hover:text-acid">
+                      {paragraph.trim().split(/\s+/).slice(0, 9).join(" ")}…
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
         <div className="mt-10 space-y-6">
           {note.body.map((paragraph, i) => (
             <p
               key={i}
-              className={`text-[1.02rem] leading-[1.8] text-ink/90 ${
+              id={`note-p-${i + 1}`}
+              className={`scroll-mt-28 text-[1.02rem] leading-[1.8] text-ink/90 ${
                 i === 0 ? "drop-cap" : ""
               }`}
             >
@@ -246,6 +279,38 @@ export default async function JournalPostPage({
               </Link>
             )}
           </nav>
+        )}
+
+        {relatedNotes.length > 0 && (
+          <section className="mt-14">
+            <div className="flex items-center gap-3">
+              <span className="label text-acid">/ keep reading</span>
+              <span className="h-px flex-1 bg-line" />
+            </div>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {relatedNotes.map((rn) => (
+                <li key={rn.title}>
+                  <Link
+                    href={`/journal/${slugify(rn.title)}`}
+                    className="group flex h-full flex-col border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
+                  >
+                    <time
+                      dateTime={rn.date}
+                      className="font-mono text-[0.65rem] text-acid"
+                    >
+                      {rn.date}
+                    </time>
+                    <span className="font-display mt-2 text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-acid">
+                      {rn.title}
+                    </span>
+                    <span className="mt-3 font-mono text-[0.62rem] text-muted">
+                      {noteReadTime(rn)} min read
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {relatedProjects.length > 0 && (

@@ -22,6 +22,12 @@ export function CountUp({
   useEffect(() => {
     if (!inView || started.current) return;
     started.current = true;
+    // Reduced-motion visitors get the final number immediately instead
+    // of watching it count up.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const rafReduced = requestAnimationFrame(() => setVal(to));
+      return () => cancelAnimationFrame(rafReduced);
+    }
     const t0 = performance.now();
     let raf = 0;
     const tick = (t: number) => {

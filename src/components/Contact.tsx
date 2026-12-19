@@ -1,4 +1,5 @@
-import { ArrowUpRight, FileText, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, FileText, Mail, MapPin, Phone } from "lucide-react";
+import { LiveClock } from "./LiveClock";
 import { profile } from "@/lib/data";
 import { ContactForm } from "./ContactForm";
 import { CopyEmail } from "./CopyEmail";
@@ -63,6 +64,13 @@ export function Contact() {
                 <p className="flex items-center gap-3">
                   <MapPin className="h-4 w-4 text-acid" /> Pokhara, Nayagaun-15,
                   Kaski, Nepal
+                </p>
+                <p className="flex items-center gap-3">
+                  <Clock className="h-4 w-4 shrink-0 text-acid" aria-hidden />
+                  <span>
+                    <LiveClock timeZone="Asia/Kathmandu" />{" "}
+                    <span className="text-muted">· pokhara now (npt)</span>
+                  </span>
                 </p>
               </div>
             </Reveal>
