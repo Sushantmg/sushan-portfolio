@@ -523,6 +523,19 @@ export function Chatbot() {
                   aria-label="Search transcript"
                   className="w-full bg-transparent font-mono text-xs text-ink placeholder:text-muted focus:outline-none"
                 />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery("");
+                      searchRef.current?.focus();
+                    }}
+                    aria-label="Clear transcript search"
+                    className="grid h-6 w-6 shrink-0 place-items-center border border-line text-muted transition-colors hover:border-acid hover:text-acid"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                )}
                 <span className="font-mono text-[0.6rem] text-muted">
                   {shown.length}/{messages.length}
                 </span>

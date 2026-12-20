@@ -312,7 +312,11 @@ className="w-full max-w-lg overflow-hidden border border-acid/30 bg-carbon-2 sha
 
             <div className="flex items-center justify-between border-t border-line px-4 py-2 font-mono text-[0.65rem] text-muted">
               <span aria-live="polite">
-                {copied ? "✓ email copied to clipboard" : "↑↓ navigate · ↵ run · esc close"}
+                {copied
+                  ? "✓ email copied to clipboard"
+                  : query.trim()
+                    ? `${results.length} result${results.length === 1 ? "" : "s"} for “${query.trim()}”`
+                    : "↑↓ navigate · ↵ run · esc close"}
               </span>
               <span className="text-acid">⌘k</span>
             </div>

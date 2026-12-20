@@ -8,6 +8,21 @@ import { SkillIcon } from "./SkillIcon";
 
 const TOTAL_SKILLS = skillGroups.reduce((n, g) => n + g.skills.length, 0);
 
+function highlightMatch(text: string, q: string) {
+  if (!q) return text;
+  const idx = text.toLowerCase().indexOf(q);
+  if (idx === -1) return text;
+  return (
+    <>
+      {text.slice(0, idx)}
+      <mark className="bg-acid px-px text-carbon">
+        {text.slice(idx, idx + q.length)}
+      </mark>
+      {text.slice(idx + q.length)}
+    </>
+  );
+}
+
 export function Skills() {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -169,7 +184,7 @@ export function Skills() {
                           className="flex cursor-pointer items-center gap-1.5 border border-line bg-carbon px-2.5 py-1.5 text-sm text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[2px_2px_0_0_#c7f542]"
                         >
                           <SkillIcon skill={skill} className="h-4 w-4 shrink-0 text-muted transition-colors duration-200 group-hover:text-acid" />
-                          {skill}
+                          {highlightMatch(skill, q)}
                         </button>
                       ))}
                     </div>

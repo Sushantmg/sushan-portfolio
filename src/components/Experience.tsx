@@ -2,6 +2,29 @@ import { experience, projectsForCompany, slugify } from "@/lib/data";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, SectionHeading } from "./Reveal";
 
+const PROCESS_STEPS = [
+  {
+    kanji: "理解",
+    title: "Discover",
+    desc: "Read the problem first — constraints, data sources, and who is on the other side of the screen.",
+  },
+  {
+    kanji: "設計",
+    title: "Design",
+    desc: "Sketch the architecture and the interface before writing code I get attached to.",
+  },
+  {
+    kanji: "構築",
+    title: "Build",
+    desc: "Ship in tight loops — typed, checked, and lint-clean before it counts as done.",
+  },
+  {
+    kanji: "出荷",
+    title: "Ship",
+    desc: "Deploy, watch it run in the real world, and iterate on whatever actually breaks.",
+  },
+];
+
 export function Experience() {
   return (
     <section id="experience" className="relative scroll-mt-20 border-t border-line bg-carbon-2 py-24 sm:py-32 lg:pl-16">
@@ -103,6 +126,42 @@ export function Experience() {
             </Reveal>
             );
           })}
+        </div>
+
+        <div className="mt-16">
+          <Reveal>
+            <p className="label flex items-center gap-3 text-muted">
+              / how i work
+              <span aria-hidden className="h-px flex-1 bg-line" />
+              <span aria-hidden className="kanji text-[0.7rem] text-vermilion">
+                ◯
+              </span>
+            </p>
+          </Reveal>
+          <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS_STEPS.map((step, i) => (
+              <Reveal key={step.title} delay={i * 0.07} className="h-full">
+                <div className="group relative h-full overflow-hidden bg-carbon-2 p-6 transition-colors duration-300 hover:bg-carbon">
+                  <span
+                    aria-hidden
+                    className="kanji pointer-events-none absolute -right-1 top-2 text-4xl text-ink/[0.06] transition-colors duration-300 group-hover:text-acid/15"
+                  >
+                    {step.kanji}
+                  </span>
+                  <p className="font-mono text-xs text-muted">
+                    0{i + 1}
+                    <span className="text-acid">.</span>
+                  </p>
+                  <h3 className="font-display mt-3 text-xl font-semibold text-ink transition-colors duration-300 group-hover:text-acid">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {step.desc}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

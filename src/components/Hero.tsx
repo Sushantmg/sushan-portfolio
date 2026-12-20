@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Download, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Copy, Download, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -39,6 +39,7 @@ const TERMINAL_COMMANDS = [
 function TerminalCard() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [runId, setRunId] = useState(0);
+  const [copied, setCopied] = useState(false);
   const [typedCmd, setTypedCmd] = useState("");
   const [typedResp, setTypedResp] = useState("");
   const active = TERMINAL_COMMANDS[activeIdx];
@@ -127,6 +128,31 @@ function TerminalCard() {
             $ {c.cmd}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(
+                `$ ${active.cmd}\n${active.response}`,
+              );
+              setCopied(true);
+              window.setTimeout(() => setCopied(false), 1600);
+            } catch {}
+          }}
+          aria-label="Copy terminal command and output"
+          className={`ml-auto inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[0.65rem] transition-all duration-200 ${
+            copied
+              ? "border-acid bg-acid font-bold text-carbon"
+              : "border-line text-muted hover:-translate-y-0.5 hover:border-acid hover:text-acid"
+          }`}
+        >
+          {copied ? (
+            <Check className="h-3 w-3" aria-hidden />
+          ) : (
+            <Copy className="h-3 w-3" aria-hidden />
+          )}
+          {copied ? "copied" : "copy"}
+        </button>
       </div>
     </div>
   );
@@ -139,8 +165,15 @@ function RoleRotator() {
     return () => clearInterval(id);
   }, []);
   return (
-    <span className="relative inline-flex h-[1.35em] items-center overflow-hidden align-bottom">
-      <AnimatePresence mode="wait" initial={false}>
+    <>
+      {/* The rotator is decorative motion; give AT the full static list
+          once instead of announcing every 2.6s swap. */}
+      <span className="sr-only">roles: {roles.join(", ")}</span>
+      <span
+        aria-hidden
+        className="relative inline-flex h-[1.35em] items-center overflow-hidden align-bottom"
+      >
+        <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={roles[i]}
           initial={{ y: "105%" }}
@@ -149,10 +182,11 @@ function RoleRotator() {
           transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
           className="whitespace-nowrap"
         >
-          {roles[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
+            {roles[i]}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </>
   );
 }
 
@@ -508,7 +542,7 @@ export function Hero() {
 
       <div className="group/ticker relative z-10 border-t border-line bg-carbon-2 py-3.5">
         <div className="mask-fade-x flex overflow-hidden">
-          <div className="ticker flex shrink-0 items-center gap-8 pr-8">
+          <div aria-hidden className="ticker flex shrink-0 items-center gap-8 pr-8">
             {Array.from({ length: 3 }).flatMap((_, copy) =>
               [
                 "TypeScript",
