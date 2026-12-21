@@ -466,6 +466,18 @@ select:-webkit-autofill {
     inset 0 0 0 5px rgba(236, 233, 222, 0.045);
 }
 
+/* FAQ accordions (native <details>): rotate the + marker when open. */
+.faq-item .faq-icon {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+}
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+  border-color: rgba(199, 245, 66, 0.6);
+}
+.faq-item[open] summary .faq-q {
+  color: #c7f542;
+}
+
 /* Section hairlines fade acid → line → vermilion instead of one flat
    colour; only renders where a section already draws a border. */
 section[id] {

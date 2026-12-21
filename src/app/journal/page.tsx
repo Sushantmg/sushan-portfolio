@@ -21,6 +21,11 @@ const totalWords = ordered.reduce(
   0,
 );
 
+const totalReadMins = ordered.reduce(
+  (sum, note) => sum + noteReadTime(note),
+  0,
+);
+
 const formatDate = (date: string) =>
   new Intl.DateTimeFormat("en-US", {
     month: "short",
@@ -137,6 +142,12 @@ export default function JournalIndexPage() {
           <span>
             <span className="text-acid">~{Math.round(totalWords / 1000)}k</span>{" "}
             words
+          </span>
+          <span aria-hidden className="text-line">
+            /
+          </span>
+          <span>
+            <span className="text-acid">{totalReadMins}</span> min total
           </span>
           <span aria-hidden className="text-line">
             /

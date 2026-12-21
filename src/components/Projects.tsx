@@ -225,7 +225,11 @@ export function Projects() {
                   type="button"
                   data-cursor-label="view case"
                   onClick={() => open(project)}
-                  className="shine group relative flex h-full w-full cursor-pointer flex-col border border-line bg-carbon text-left transition-all duration-300 hover:-translate-y-1 hover:border-acid/60 hover:shadow-[6px_6px_0_0_#c7f542]"
+                  className={`shine group relative flex h-full w-full cursor-pointer flex-col border bg-carbon text-left transition-all duration-300 hover:-translate-y-1 hover:border-acid/60 hover:shadow-[6px_6px_0_0_#c7f542] ${
+                    project.featured
+                      ? "border-acid/60 bg-gradient-to-b from-acid/[0.07] to-transparent shadow-[4px_4px_0_0_rgba(199,245,66,0.45)]"
+                      : "border-line"
+                  }`}
                 >
                   <span className="pointer-events-none absolute right-0 top-0 h-0 w-0 border-l-[16px] border-t-[16px] border-l-transparent border-t-vermilion/90 transition-colors duration-300 group-hover:border-t-vermilion" />
                   <div className={`h-1.5 ${accents[project.accent] ?? "bg-acid"} opacity-70 transition-opacity duration-300 group-hover:opacity-100`} />

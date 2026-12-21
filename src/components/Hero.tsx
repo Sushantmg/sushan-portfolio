@@ -386,6 +386,7 @@ export function Hero() {
               </Link>
               </Magnetic>
               <div className="ml-1 hidden items-center gap-3 sm:flex">
+                <Magnetic strength={0.25}>
                 <a
                   href={profile.github}
                   target="_blank"
@@ -396,6 +397,8 @@ export function Hero() {
                 >
                   <GitHubIcon className="h-4 w-4" />
                 </a>
+                </Magnetic>
+                <Magnetic strength={0.25}>
                 <a
                   href={profile.linkedin}
                   target="_blank"
@@ -406,6 +409,7 @@ export function Hero() {
                 >
                   <LinkedInIcon className="h-4 w-4" />
                 </a>
+                </Magnetic>
               </div>
             </motion.div>
 

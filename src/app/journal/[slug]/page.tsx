@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { SubpageHeader } from "@/components/SubpageHeader";
+import { ArrowKeyNav } from "@/components/ArrowKeyNav";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { ShareActions } from "@/components/ShareActions";
 import {
@@ -131,6 +132,10 @@ export default async function JournalPostPage({
   return (
     <main className="grain relative min-h-screen">
       <ReadingProgress />
+      <ArrowKeyNav
+        leftHref={newer ? `/journal/${slugify(newer.title)}` : undefined}
+        rightHref={older ? `/journal/${slugify(older.title)}` : undefined}
+      />
       <div aria-hidden className="seigaiha fixed inset-0 z-0 opacity-[0.045]" />
       <div
         aria-hidden
@@ -259,7 +264,15 @@ export default async function JournalPostPage({
                 href={`/journal/${slugify(newer.title)}`}
                 className="group flex flex-col border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
               >
-                <span className="label text-muted">newer</span>
+                <span className="label text-muted">
+                  newer{" "}
+                  <span
+                    aria-hidden
+                    className="ml-1 border border-line px-1 font-mono text-[0.55rem] text-acid"
+                  >
+                    ←
+                  </span>
+                </span>
                 <span className="font-display mt-2 text-lg font-semibold text-ink transition-colors group-hover:text-acid">
                   {newer.title}
                 </span>
@@ -272,7 +285,15 @@ export default async function JournalPostPage({
                 href={`/journal/${slugify(older.title)}`}
                 className="group flex flex-col border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542] sm:text-right"
               >
-                <span className="label text-muted">older</span>
+                <span className="label text-muted">
+                  older{" "}
+                  <span
+                    aria-hidden
+                    className="ml-1 border border-line px-1 font-mono text-[0.55rem] text-acid"
+                  >
+                    →
+                  </span>
+                </span>
                 <span className="font-display mt-2 text-lg font-semibold text-ink transition-colors group-hover:text-acid">
                   {older.title}
                 </span>

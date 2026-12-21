@@ -7,14 +7,53 @@ import { PrintCv } from "./PrintCv";
 import { Reveal, SectionHeading } from "./Reveal";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
+const FAQS = [
+  {
+    q: "Are you open to work?",
+    a: "Yes — internships, freelance projects, and collaborations. Sushan usually replies within 24 hours, and the contact form above is the fastest way to reach him.",
+  },
+  {
+    q: "What kind of software do you build?",
+    a: "Production-grade AI applications (RAG pipelines, MCP agents, LLM integrations), scalable MERN and Next.js platforms, and real-time web systems — from Pokhara, Nepal.",
+  },
+  {
+    q: "Which stack do you reach for?",
+    a: "TypeScript end to end: React and Next.js on the frontend, Node.js/Express and Python/FastAPI services behind them, with MongoDB (including Atlas Vector Search), PostgreSQL, Prisma, Supabase, Docker, and AWS underneath.",
+  },
+  {
+    q: "Where can I read about your projects in depth?",
+    a: "Every project has a full case file — scope, highlights, and stack — linked from the projects section, and the journal documents how the systems were built and what broke along the way.",
+  },
+  {
+    q: "Where is the résumé?",
+    a: "The CV page is print-ready: open it in the browser and save it as a PDF with one click.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+};
+
 export function Contact() {
   return (
     <section id="contact" className="relative scroll-mt-20 border-t border-line bg-carbon-2 py-24 sm:py-32 lg:pl-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-14">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading
-              index="07"
+              index="08"
               eyebrow="Contact"
               watermark="縁"
               sectionId="contact"
@@ -130,6 +169,51 @@ export function Contact() {
                   })}
                 </div>
               </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <div id="faq" className="mt-20 scroll-mt-24">
+          <Reveal>
+            <div className="flex items-center gap-3">
+              <span className="kanji label border border-acid/40 bg-carbon px-2 py-1 text-acid shadow-[2px_2px_0_0_rgba(199,245,66,0.35)]">
+                七
+              </span>
+              <span className="label text-muted">/ faq</span>
+              <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-line via-acid/40 to-transparent" />
+              <span aria-hidden className="kanji text-[0.7rem] text-vermilion">
+                質疑
+              </span>
+            </div>
+            <h3 className="font-display mt-6 text-3xl font-semibold text-ink sm:text-4xl">
+              Common{" "}
+              <em className="font-light italic text-acid">questions.</em>
+            </h3>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="mt-8 border-t border-line">
+              {FAQS.map((faq, i) => (
+                <details
+                  key={faq.q}
+                  open={i === 0}
+                  className="faq-item group border-b border-line"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+                    <span className="faq-q font-display text-lg font-medium text-ink transition-colors duration-300 group-hover:text-acid">
+                      {faq.q}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="faq-icon grid h-8 w-8 shrink-0 place-items-center border border-line font-mono text-base text-acid group-hover:border-acid"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
             </div>
           </Reveal>
         </div>

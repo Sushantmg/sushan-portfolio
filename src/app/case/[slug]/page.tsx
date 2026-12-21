@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowKeyNav } from "@/components/ArrowKeyNav";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import {
@@ -137,6 +138,10 @@ export default async function CasePage({
   return (
     <main className="grain relative min-h-screen">
       <ReadingProgress />
+      <ArrowKeyNav
+        leftHref={`/case/${projectSlug(prevProject.name)}`}
+        rightHref={`/case/${projectSlug(nextProject.name)}`}
+      />
       <div aria-hidden className="seigaiha fixed inset-0 z-0 opacity-[0.045]" />
       <div
         aria-hidden
@@ -360,7 +365,15 @@ export default async function CasePage({
           >
             <ArrowLeft className="mt-1 h-4 w-4 shrink-0 text-muted transition-all duration-300 group-hover:-translate-x-0.5 group-hover:text-acid" />
             <span className="min-w-0">
-              <span className="label block text-muted">prev case</span>
+              <span className="label block text-muted">
+                prev case{" "}
+                <span
+                  aria-hidden
+                  className="ml-1 border border-line px-1 font-mono text-[0.55rem] text-acid"
+                >
+                  ←
+                </span>
+              </span>
               <span className="font-display mt-1.5 block truncate text-lg font-semibold text-ink transition-colors group-hover:text-acid">
                 {prevProject.name}
               </span>
@@ -376,7 +389,15 @@ export default async function CasePage({
           >
             <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-acid" />
             <span className="min-w-0">
-              <span className="label block text-muted">next case</span>
+              <span className="label block text-muted">
+                next case{" "}
+                <span
+                  aria-hidden
+                  className="ml-1 border border-line px-1 font-mono text-[0.55rem] text-acid"
+                >
+                  →
+                </span>
+              </span>
               <span className="font-display mt-1.5 block truncate text-lg font-semibold text-ink transition-colors group-hover:text-acid">
                 {nextProject.name}
               </span>
