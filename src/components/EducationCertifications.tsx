@@ -88,7 +88,7 @@ export function EducationCertifications() {
   }, [active]);
 
   return (
-    <section id="education" className="relative scroll-mt-20 border-t border-line py-24 sm:py-32 lg:pl-16">
+    <section id="education" aria-labelledby="education-heading" className="relative scroll-mt-20 border-t border-line py-24 sm:py-32 lg:pl-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-14">
         <SectionHeading
           index="05"
@@ -121,7 +121,7 @@ export function EducationCertifications() {
                       </h4>
                       <p className="mt-1 text-sm text-muted">{edu.school}</p>
                     </div>
-                    <span className="font-mono whitespace-nowrap text-xs text-acid">
+                    <span className="whitespace-nowrap border border-line bg-carbon px-2 py-1 font-mono text-[0.65rem] text-acid transition-all duration-300 group-hover:border-acid group-hover:bg-acid group-hover:text-carbon">
                       {edu.period}
                     </span>
                   </div>

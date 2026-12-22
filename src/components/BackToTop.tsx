@@ -27,6 +27,7 @@ export function BackToTop() {
       <motion.a
         href="#top"
         aria-label="Back to top"
+        title="Back to top (t)"
         initial={false}
         animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 12, pointerEvents: visible ? "auto" : "none" }}
         transition={{ duration: 0.25 }}

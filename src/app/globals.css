@@ -226,6 +226,19 @@ a:hover > .link-underline {
   -webkit-backdrop-filter: blur(10px);
 }
 
+/* Gradient-clipped display text (currently the hero's second line). */
+.gradient-acid-text {
+  background: linear-gradient(
+    100deg,
+    #ece9de 10%,
+    #c7f542 55%,
+    #7fd6ff 95%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* Editorial drop cap — shared by About, case files, and journal posts. */
 .drop-cap::first-letter {
   font-family: var(--font-display);
@@ -258,6 +271,10 @@ select:-webkit-autofill {
   color: transparent;
   -webkit-text-stroke: 1px rgba(236, 233, 222, 0.16);
   user-select: none;
+  transition: -webkit-text-stroke-color 500ms ease;
+}
+.footer-wordmark:hover {
+  -webkit-text-stroke-color: rgba(199, 245, 66, 0.45);
 }
 
 @keyframes drift {

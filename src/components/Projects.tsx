@@ -128,7 +128,7 @@ export function Projects() {
       : undefined;
 
   return (
-    <section id="projects" className="relative scroll-mt-20 border-t border-line bg-carbon-2 py-24 sm:py-32 lg:pl-16">
+    <section id="projects" aria-labelledby="projects-heading" className="relative scroll-mt-20 border-t border-line bg-carbon-2 py-24 sm:py-32 lg:pl-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-14">
         <SectionHeading
           index="04"

@@ -72,12 +72,39 @@ function PetalShape({ uid, shape }: { uid: string; shape: number }) {
 
 export function Petals() {
   const [paused, setPaused] = useState(false);
+  const [enabled, setEnabled] = useState(true);
 
   useEffect(() => {
     const onVisibility = () => setPaused(document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
+
+  // Petals can be switched off from the sidebar (or ⌘K-less mouse users
+  // who just find falling blossoms distracting); the choice persists.
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      try {
+        if (window.localStorage.getItem("sushan:petals") === "off")
+          setEnabled(false);
+      } catch {}
+    });
+    const onToggle = () =>
+      setEnabled((prev) => {
+        const next = !prev;
+        try {
+          window.localStorage.setItem("sushan:petals", next ? "on" : "off");
+        } catch {}
+        return next;
+      });
+    window.addEventListener("sushan:petals-toggle", onToggle);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("sushan:petals-toggle", onToggle);
+    };
+  }, []);
+
+  if (!enabled) return null;
 
   return (
     <div

@@ -167,7 +167,10 @@ export function SectionHeading({
           </div>
         </Reveal>
         <Reveal delay={0.08}>
-          <h2 className="font-display max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
+          <h2
+            id={sectionId ? `${sectionId}-heading` : undefined}
+            className="font-display max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl"
+          >
             {title}
           </h2>
         </Reveal>

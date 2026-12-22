@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Link2, Share2 } from "lucide-react";
+import { Check, Link2, Printer, Share2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -70,6 +70,15 @@ export function ShareActions({
         className="inline-flex items-center gap-1.5 border border-line px-3 py-2 font-mono text-[0.68rem] text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542] active:translate-y-0 active:shadow-none"
       >
         <Share2 className="h-3 w-3" /> share
+      </button>
+      <button
+        type="button"
+        onClick={() => window.print()}
+        aria-label="Print this page"
+        title="Print / save as PDF"
+        className="inline-flex items-center gap-1.5 border border-line px-3 py-2 font-mono text-[0.68rem] text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-acid hover:text-acid hover:shadow-[3px_3px_0_0_#c7f542] active:translate-y-0 active:shadow-none"
+      >
+        <Printer className="h-3 w-3" /> print
       </button>
     </>
   );

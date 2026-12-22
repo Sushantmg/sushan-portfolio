@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Flower2, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/lib/data";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
@@ -25,6 +25,7 @@ const kanjiOf = (index: string) => KANJI[(parseInt(index, 10) || 1) - 1];
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [pct, setPct] = useState(0);
+  const [petalsOn, setPetalsOn] = useState(true);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("top");
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -71,6 +72,18 @@ export function Navbar() {
 
   // Mobile menu: move focus in on open, Escape closes it, and focus returns
   // to the toggle button when it closes.
+  // Reflect the persisted petals preference (read on the next frame to
+  // avoid a hydration mismatch with the server-rendered default).
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      try {
+        if (window.localStorage.getItem("sushan:petals") === "off")
+          setPetalsOn(false);
+      } catch {}
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -154,6 +167,23 @@ export function Navbar() {
           </nav>
 
           <div className="flex flex-col items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setPetalsOn((prev) => !prev);
+                window.dispatchEvent(new CustomEvent("sushan:petals-toggle"));
+              }}
+              aria-pressed={petalsOn}
+              aria-label="Toggle falling sakura petals"
+              title="toggle sakura petals"
+              className={`grid h-6 w-6 place-items-center border transition-all duration-200 ${
+                petalsOn
+                  ? "border-acid bg-acid/15 text-acid shadow-[2px_2px_0_0_rgba(199,245,66,0.4)]"
+                  : "border-line text-muted hover:border-acid hover:text-acid"
+              }`}
+            >
+              <Flower2 className="h-3 w-3" aria-hidden />
+            </button>
             <Shortcuts trigger={<span aria-hidden>?</span>} />
             <span className="select-none border border-line px-1.5 py-1 font-mono text-[0.6rem] text-muted">
               ⌘k

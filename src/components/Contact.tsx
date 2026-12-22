@@ -42,7 +42,7 @@ const faqJsonLd = {
 
 export function Contact() {
   return (
-    <section id="contact" className="relative scroll-mt-20 border-t border-line bg-carbon-2 py-24 sm:py-32 lg:pl-16">
+    <section id="contact" aria-labelledby="contact-heading" className="relative scroll-mt-20 border-t border-line bg-carbon-2 py-24 sm:py-32 lg:pl-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

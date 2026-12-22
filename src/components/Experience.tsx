@@ -27,7 +27,7 @@ const PROCESS_STEPS = [
 
 export function Experience() {
   return (
-    <section id="experience" className="relative scroll-mt-20 border-t border-line bg-carbon-2 py-24 sm:py-32 lg:pl-16">
+    <section id="experience" aria-labelledby="experience-heading" className="relative scroll-mt-20 border-t border-line bg-carbon-2 py-24 sm:py-32 lg:pl-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-14">
         <SectionHeading
           index="02"

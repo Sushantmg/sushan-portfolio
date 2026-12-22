@@ -236,6 +236,7 @@ export function Hero() {
     <section
       ref={ref}
       id="top"
+      aria-labelledby="top-heading"
       className="relative flex min-h-screen flex-col overflow-hidden pt-16 lg:pt-0 lg:pl-16"
     >
       <motion.div
@@ -278,6 +279,7 @@ export function Hero() {
             </motion.blockquote>
 
             <motion.h1
+              id="top-heading"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5 }}
@@ -289,7 +291,7 @@ export function Hero() {
               </Line>
               <Line delay={0.22}>
                 <span className="text-muted">I build</span> software{" "}
-                <em className="font-light italic text-ink">with a brain.</em>
+                <em className="gradient-acid-text font-light italic">with a brain.</em>
               </Line>
             </motion.h1>
 
