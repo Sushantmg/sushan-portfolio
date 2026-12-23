@@ -225,7 +225,18 @@ export function Projects() {
                   type="button"
                   data-cursor-label="view case"
                   onClick={() => open(project)}
-                  className={`shine group relative flex h-full w-full cursor-pointer flex-col border bg-carbon text-left transition-all duration-300 hover:-translate-y-1 hover:border-acid/60 hover:shadow-[6px_6px_0_0_#c7f542] ${
+                  onMouseMove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    e.currentTarget.style.setProperty(
+                      "--mx",
+                      `${e.clientX - rect.left}px`,
+                    );
+                    e.currentTarget.style.setProperty(
+                      "--my",
+                      `${e.clientY - rect.top}px`,
+                    );
+                  }}
+                  className={`shine spotlight group relative flex h-full w-full cursor-pointer flex-col overflow-hidden border bg-carbon text-left transition-all duration-300 hover:-translate-y-1 hover:border-acid/60 hover:shadow-[6px_6px_0_0_#c7f542] ${
                     project.featured
                       ? "border-acid/60 bg-gradient-to-b from-acid/[0.07] to-transparent shadow-[4px_4px_0_0_rgba(199,245,66,0.45)]"
                       : "border-line"

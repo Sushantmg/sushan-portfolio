@@ -209,9 +209,11 @@ export function Contact() {
                       +
                     </span>
                   </summary>
-                  <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted">
-                    {faq.a}
-                  </p>
+                  <div className="faq-body">
+                    <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted">
+                      {faq.a}
+                    </p>
+                  </div>
                 </details>
               ))}
             </div>

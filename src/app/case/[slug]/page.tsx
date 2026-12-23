@@ -311,6 +311,7 @@ export default async function CasePage({
                 <li key={p.name}>
                   <Link
                     href={`/case/${slugify(p.name)}`}
+                    data-cursor-label="open"
                     className="group flex h-full flex-col border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
                   >
                     <span className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-acid">

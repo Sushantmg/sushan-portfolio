@@ -313,6 +313,7 @@ export default async function JournalPostPage({
                 <li key={rn.title}>
                   <Link
                     href={`/journal/${slugify(rn.title)}`}
+                    data-cursor-label="read next"
                     className="group flex h-full flex-col border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
                   >
                     <time
@@ -345,6 +346,7 @@ export default async function JournalPostPage({
                 <li key={project.name}>
                   <Link
                     href={`/case/${projectSlug(project.name)}`}
+                    data-cursor-label="open"
                     className="group flex h-full flex-col border border-line bg-carbon-2 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
                   >
                     <span className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-acid">

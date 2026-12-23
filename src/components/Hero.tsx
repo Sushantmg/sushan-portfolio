@@ -421,7 +421,9 @@ export function Hero() {
               transition={{ delay: 0.6, duration: 0.8 }}
               className="mt-14 max-w-md"
             >
-              <TerminalCard />
+              <TiltCard intensity={3}>
+                <TerminalCard />
+              </TiltCard>
             </motion.div>
 
             {/* Quick facts for small screens — the full strip below the
