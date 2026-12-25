@@ -8,6 +8,12 @@ import { SkillIcon } from "./SkillIcon";
 
 const TOTAL_SKILLS = skillGroups.reduce((n, g) => n + g.skills.length, 0);
 
+function trackSpotlight(e: React.MouseEvent<HTMLDivElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+}
+
 function highlightMatch(text: string, q: string) {
   if (!q) return text;
   const idx = text.toLowerCase().indexOf(q);
@@ -149,7 +155,10 @@ export function Skills() {
               );
               return (
                 <Reveal key={group.label} delay={0.05 * i}>
-                  <div className="group relative flex h-full flex-col overflow-hidden border border-line bg-carbon-2 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]">
+                  <div
+                    onMouseMove={trackSpotlight}
+                    className="spotlight group relative flex h-full flex-col overflow-hidden border border-line bg-carbon-2 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-acid hover:shadow-[4px_4px_0_0_#c7f542]"
+                  >
                     <span
                       aria-hidden
                       className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-acid to-sky transition-transform duration-500 group-hover:scale-x-100"

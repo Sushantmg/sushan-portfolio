@@ -139,7 +139,7 @@ function TerminalCard() {
               window.setTimeout(() => setCopied(false), 1600);
             } catch {}
           }}
-          aria-label="Copy terminal command and output"
+          aria-label={copied ? "Terminal output copied" : "Copy terminal command and output"}
           className={`ml-auto inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[0.65rem] transition-all duration-200 ${
             copied
               ? "border-acid bg-acid font-bold text-carbon"

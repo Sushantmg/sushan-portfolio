@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { CountUp } from "@/components/CountUp";
 import { SubpageHeader } from "@/components/SubpageHeader";
+import { TiltCard } from "@/components/TiltCard";
 import { notes, noteReadTime, noteSlug } from "@/lib/data";
 import { RSS_ALTERNATE, siteUrl } from "@/lib/site";
 
@@ -134,13 +136,18 @@ export default function JournalIndexPage() {
 
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.68rem] text-muted">
           <span>
-            <span className="text-acid">{ordered.length}</span> entries
+            <span className="text-acid">
+              <CountUp to={ordered.length} />
+            </span>{" "}
+            entries
           </span>
           <span aria-hidden className="text-line">
             /
           </span>
           <span>
-            <span className="text-acid">~{Math.round(totalWords / 1000)}k</span>{" "}
+            <span className="text-acid">
+              ~<CountUp to={Math.round(totalWords / 1000)} suffix="k" />
+            </span>{" "}
             words
           </span>
           <span aria-hidden className="text-line">
@@ -180,6 +187,7 @@ export default function JournalIndexPage() {
             const slug = noteSlug(note.title);
             return (
               <li key={slug}>
+                <TiltCard intensity={4}>
                 <Link
                   href={`/journal/${slug}`}
                   className="group relative flex flex-col gap-3 overflow-hidden border border-line bg-carbon p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-acid hover:shadow-[5px_5px_0_0_#c7f542] sm:p-6"
@@ -224,6 +232,7 @@ export default function JournalIndexPage() {
                     </span>
                   </div>
                 </Link>
+                </TiltCard>
               </li>
             );
           })}

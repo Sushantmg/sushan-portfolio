@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { projects, slugify } from "@/lib/data";
+import { profile, projects, slugify } from "@/lib/data";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 
 const groups: { kanji: string; label: string; items: [string, string][] }[] = [
@@ -15,6 +15,7 @@ const groups: { kanji: string; label: string; items: [string, string][] }[] = [
       ["⌘J", "open chat"],
       ["/", "focus the skills search"],
       ["t", "back to top"],
+      ["c", "copy email address"],
       ["?", "this cheatsheet"],
       ["esc", "close any overlay"],
     ],
@@ -52,8 +53,17 @@ const groups: { kanji: string; label: string; items: [string, string][] }[] = [
 
 export function Shortcuts({ trigger }: { trigger?: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useFocusTrap(open, panelRef);
+
+  useEffect(
+    () => () => {
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -76,6 +86,22 @@ export function Shortcuts({ trigger }: { trigger?: ReactNode }) {
         if (!overlayOpen) {
           e.preventDefault();
           window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+      if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey) {
+        const overlayOpen =
+          document.querySelector('[role="dialog"]') !== null ||
+          document.querySelector("[data-chat-panel]") !== null;
+        if (!overlayOpen && navigator.clipboard) {
+          e.preventDefault();
+          navigator.clipboard
+            .writeText(profile.email)
+            .then(() => {
+              setCopied(true);
+              if (copyTimer.current) clearTimeout(copyTimer.current);
+              copyTimer.current = setTimeout(() => setCopied(false), 1800);
+            })
+            .catch(() => {});
         }
       }
       if (e.key === "Escape") setOpen(false);
@@ -184,6 +210,23 @@ export function Shortcuts({ trigger }: { trigger?: ReactNode }) {
               </p>
             </motion.div>
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {copied && (
+          <div className="pointer-events-none fixed inset-x-0 top-20 z-[85] flex justify-center">
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              role="status"
+              className="border border-acid bg-acid px-4 py-2 font-mono text-xs font-bold text-carbon shadow-[4px_4px_0_0_#ece9de]"
+            >
+              ✓ email copied — {profile.email}
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </>
