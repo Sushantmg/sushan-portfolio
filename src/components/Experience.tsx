@@ -1,6 +1,7 @@
 import { experience, projectsForCompany, slugify } from "@/lib/data";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, SectionHeading } from "./Reveal";
+import { SpotlightDiv } from "./SpotlightDiv";
 
 const PROCESS_STEPS = [
   {
@@ -60,7 +61,7 @@ export function Experience() {
               .toUpperCase();
             return (
             <Reveal key={item.company} delay={0.04 * i}>
-              <div className="group relative grid gap-2 border-b border-line py-8 transition-all duration-300 hover:bg-carbon/60 hover:shadow-[inset_3px_0_0_0_#c7f542] sm:grid-cols-12 sm:gap-6 sm:px-4">
+              <SpotlightDiv className="group relative grid gap-2 border-b border-line py-8 transition-all duration-300 hover:bg-carbon/60 hover:shadow-[inset_3px_0_0_0_#c7f542] sm:grid-cols-12 sm:gap-6 sm:px-4">
                 <div className="sm:col-span-1 sm:pt-0.5">
                   <span
                     aria-hidden
@@ -122,7 +123,7 @@ export function Experience() {
                     ))}
                   </div>
                 </div>
-              </div>
+              </SpotlightDiv>
             </Reveal>
             );
           })}

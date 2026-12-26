@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { ArrowKeyNav } from "@/components/ArrowKeyNav";
+import { JournalToc } from "@/components/JournalToc";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { ShareActions } from "@/components/ShareActions";
 import {
@@ -215,29 +216,11 @@ export default async function JournalPostPage({
         </p>
 
         {note.body.length > 2 && (
-          <nav
-            aria-label="In this note"
-            className="mt-10 border border-line bg-carbon-2 p-5 shadow-[4px_4px_0_0_rgba(199,245,66,0.18)]"
-          >
-            <p className="label text-acid">/ in this note</p>
-            <ol className="mt-3 space-y-2">
-              {note.body.map((paragraph, i) => (
-                <li key={i}>
-                  <a
-                    href={`#note-p-${i + 1}`}
-                    className="group flex items-baseline gap-3 text-sm text-muted transition-colors hover:text-ink"
-                  >
-                    <span className="font-mono text-[0.65rem] text-acid">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="truncate font-mono text-[0.78rem] group-hover:text-acid">
-                      {paragraph.trim().split(/\s+/).slice(0, 9).join(" ")}…
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <JournalToc
+            items={note.body.map((paragraph) =>
+              paragraph.trim().split(/\s+/).slice(0, 9).join(" "),
+            )}
+          />
         )}
 
         <div className="mt-10 space-y-6">
