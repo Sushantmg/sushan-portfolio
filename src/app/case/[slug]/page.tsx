@@ -205,6 +205,9 @@ export default async function CasePage({
             / {String(projects.length).padStart(2, "0")}
           </span>
           <span className="border border-line bg-carbon-2 px-2.5 py-1">
+            shipped <span className="text-acid">{project.year}</span>
+          </span>
+          <span className="border border-line bg-carbon-2 px-2.5 py-1">
             <span className="text-acid">{project.tags.length}</span> stack items
           </span>
           <span className="border border-line bg-carbon-2 px-2.5 py-1">
@@ -317,7 +320,14 @@ export default async function CasePage({
                     <span className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-acid">
                       {p.name}
                     </span>
-                    <span className="label mt-1 text-muted">{p.tagline}</span>
+                    <span className="mt-1 flex items-center gap-2">
+                      <span className="border border-line bg-carbon px-1.5 py-0.5 font-mono text-[0.58rem] text-muted transition-colors group-hover:border-acid/50 group-hover:text-acid">
+                        {p.year}
+                      </span>
+                      <span className="label truncate text-muted">
+                        {p.tagline}
+                      </span>
+                    </span>
                     <span className="mt-3 inline-flex items-center gap-1 font-mono text-[0.62rem] text-muted transition-colors group-hover:text-acid">
                       open case <ArrowUpRight className="h-3 w-3" />
                     </span>

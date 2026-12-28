@@ -73,7 +73,7 @@ export function Journal() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="font-mono text-xs text-acid sm:col-span-2 sm:pt-1.5">
-                  <time dateTime={note.date}>{note.date}</time>
+                  <time dateTime={note.date}>{note.date.slice(0, 4)}</time>
                 </div>
                 <div className="sm:col-span-10">
                   <div className="flex items-start justify-between gap-4">

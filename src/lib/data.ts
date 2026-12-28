@@ -115,6 +115,8 @@ export type Project = {
   highlights: string[];
   tags: string[];
   accent: string;
+  /** Year the project shipped (or the work began). */
+  year: number;
   featured?: boolean;
   liveUrl?: string;
   repoUrl?: string;
@@ -193,23 +195,6 @@ export const notes: Note[] = [
 
 export const projects: Project[] = [
   {
-    name: "Foodie",
-    tagline: "Restaurant POS — terminal, orders & analytics",
-    scope: "Owned the whole build — state machine, persistence, reports engine.",
-    description:
-      "Real-time restaurant POS covering the terminal, order management, 20-table layout, and a revenue dashboard — with multi-payment, discounts, tax, stock deduction, and CSV export.",
-    highlights: [
-      "POS terminal: 24 menu items across 4 categories, cart, modifiers, discounts",
-      "Multi-payment (cash/card/UPI), configurable tax, auto stock deduction",
-      "Order engine with live timers, printable receipts, quick reorder, table auto-release",
-      "Dashboard & reports: hourly sales, top items, payment split, CSV export",
-    ],
-    tags: ["React 19", "Vite", "Context API", "localStorage", "CSS3"],
-    accent: "from-orange-500 to-red-500",
-    liveUrl: "https://foodie-seven-indol.vercel.app",
-    repoUrl: "https://github.com/Sushantmg/Foodie",
-  },
-  {
     name: "ARLY",
     tagline: "AI Product Finder for Nepal",
     scope: "Full-stack product lead — architecture, scraping, ingestion, LLM layer.",
@@ -223,8 +208,27 @@ export const projects: Project[] = [
     ],
     tags: ["React 19", "TypeScript", "Express.js", "Supabase"],
     accent: "from-violet-500 to-fuchsia-500",
+    year: 2026,
     featured: true,
     repoUrl: "https://github.com/Sushantmg/ARLY",
+  },
+  {
+    name: "Foodie",
+    tagline: "Restaurant POS — terminal, orders & analytics",
+    scope: "Owned the whole build — state machine, persistence, reports engine.",
+    description:
+      "Real-time restaurant POS covering the terminal, order management, 20-table layout, and a revenue dashboard — with multi-payment, discounts, tax, stock deduction, and CSV export.",
+    highlights: [
+      "POS terminal: 24 menu items across 4 categories, cart, modifiers, discounts",
+      "Multi-payment (cash/card/UPI), configurable tax, auto stock deduction",
+      "Order engine with live timers, printable receipts, quick reorder, table auto-release",
+      "Dashboard & reports: hourly sales, top items, payment split, CSV export",
+    ],
+    tags: ["React 19", "Vite", "Context API", "localStorage", "CSS3"],
+    accent: "from-orange-500 to-red-500",
+    year: 2026,
+    liveUrl: "https://foodie-seven-indol.vercel.app",
+    repoUrl: "https://github.com/Sushantmg/Foodie",
   },
   {
     name: "DocuMind AI",
@@ -239,6 +243,7 @@ export const projects: Project[] = [
     ],
     tags: ["MERN", "RAG", "Vector Search", "JWT"],
     accent: "from-cyan-400 to-blue-600",
+    year: 2026,
   },
   {
     name: "MCP Chat & Sampling",
@@ -253,6 +258,7 @@ export const projects: Project[] = [
     ],
     tags: ["Python", "Anthropic API", "MCP"],
     accent: "from-amber-400 to-orange-600",
+    year: 2026,
     repoUrl: "https://github.com/Sushantmg/MCP-",
   },
   {
@@ -268,6 +274,7 @@ export const projects: Project[] = [
     ],
     tags: ["TypeScript", "Prisma", "AI Chat"],
     accent: "from-emerald-400 to-teal-600",
+    year: 2026,
     repoUrl: "https://github.com/Sushantmg/college-management-system",
   },
   {
@@ -283,6 +290,7 @@ export const projects: Project[] = [
     ],
     tags: ["Next.js", "TypeScript", "Tailwind"],
     accent: "from-rose-400 to-red-600",
+    year: 2025,
     liveUrl: "https://fitgurkha-fitness.vercel.app",
     repoUrl: "https://github.com/Sushantmg/fitgurkha",
   },
@@ -299,6 +307,7 @@ export const projects: Project[] = [
     ],
     tags: ["Next.js", "E-Commerce", "Tailwind"],
     accent: "from-lime-400 to-green-600",
+    year: 2025,
     liveUrl: "https://hamro-mart.vercel.app",
     repoUrl: "https://github.com/Sushantmg/hamro-mart",
   },

@@ -28,7 +28,7 @@ const TERMINAL_COMMANDS = [
   },
   {
     cmd: "ls ./projects",
-    response: `${projects.length} builds: ${projects.map((p) => p.name).join(" · ")}`,
+    response: `${projects.length} builds: ${projects.map((p) => `${p.name}’${String(p.year).slice(2)}`).join(" · ")}`,
   },
   {
     cmd: "contact --me",

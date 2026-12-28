@@ -218,11 +218,30 @@ export default function CvPage() {
           </Block>
 
           <Block kanji="作" title={`Selected work — ${projects.length} projects`}>
+            {projects.find((p) => p.featured) && (
+              <div className="mb-3 border border-[#3d7418]/40 bg-[#f2f7e8] p-3">
+                <p className="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[#3d7418]">
+                  Featured build — {projects.find((p) => p.featured)!.year}
+                </p>
+                <p className="font-display mt-1 text-[1.05rem] font-semibold leading-tight">
+                  {projects.find((p) => p.featured)!.name}
+                  <span className="ml-2 font-sans text-[0.82rem] font-normal text-[#5d6154]">
+                    — {projects.find((p) => p.featured)!.tagline}
+                  </span>
+                </p>
+                <p className="mt-1.5 text-[0.82rem] leading-relaxed text-[#31352b]">
+                  {projects.find((p) => p.featured)!.description}
+                </p>
+              </div>
+            )}
             <ul className="divide-y divide-[#eae8dd]">
               {projects.map((p) => (
                 <li key={p.name} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2">
                   <span className="font-display text-[0.95rem] font-semibold">
                     {p.name}
+                    <span className="ml-2 font-mono text-[0.62rem] font-normal text-[#b8332a]">
+                      {p.year}
+                    </span>
                     <span className="ml-2 font-sans text-[0.8rem] font-normal text-[#5d6154]">
                       — {p.tagline}
                     </span>

@@ -38,7 +38,9 @@ function writeHash(slug: string | null, replace: boolean) {
 export function Projects() {
   const [active, setActive] = useState<Project | null>(null);
   const [tag, setTag] = useState<string | null>(null);
-  const [sort, setSort] = useState<"curated" | "az">("curated");
+  const [sort, setSort] = useState<"curated" | "az" | "new" | "old">(
+    "curated",
+  );
 
   const tagCounts = projects
     .flatMap((p) => p.tags)
@@ -56,7 +58,15 @@ export function Projects() {
   const visible =
     sort === "az"
       ? [...filtered].sort((a, b) => a.name.localeCompare(b.name))
-      : filtered;
+      : sort === "new"
+        ? [...filtered].sort(
+            (a, b) => b.year - a.year || a.name.localeCompare(b.name),
+          )
+        : sort === "old"
+          ? [...filtered].sort(
+              (a, b) => a.year - b.year || a.name.localeCompare(b.name),
+            )
+          : filtered;
 
   useEffect(() => {
     const slug = readHash();
@@ -164,6 +174,8 @@ export function Projects() {
                   [
                     ["curated", "curated"],
                     ["az", "a–z"],
+                    ["new", "newest"],
+                    ["old", "oldest"],
                   ] as const
                 ).map(([value, label]) => (
                   <button
@@ -255,6 +267,9 @@ export function Projects() {
                             注目 featured
                           </span>
                         )}
+                        <span className="border border-line bg-carbon-2 px-1.5 py-0.5 font-mono text-[0.6rem] text-muted transition-colors duration-300 group-hover:border-acid/50 group-hover:text-acid">
+                          {project.year}
+                        </span>
                       </span>
                       <ArrowUpRight className="h-4 w-4 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-acid" />
                     </div>

@@ -9,6 +9,10 @@ import { RSS_ALTERNATE, siteUrl } from "@/lib/site";
 
 const ordered = [...notes].sort((a, b) => (a.date < b.date ? 1 : -1));
 
+const years = Array.from(
+  new Set(ordered.map((n) => n.date.slice(0, 4))),
+).sort((a, b) => (a < b ? 1 : -1));
+
 const tagCounts = ordered
   .flatMap((note) => note.tags)
   .reduce<Record<string, number>>((acc, tag) => {
@@ -182,9 +186,25 @@ export default function JournalIndexPage() {
           </ul>
         )}
 
-        <ol className="mt-12 space-y-4">
-          {ordered.map((note, i) => {
-            const slug = noteSlug(note.title);
+        {years.map((year) => (
+          <section key={year} aria-label={`Journal entries from ${year}`} className="mt-12">
+            <div className="flex items-center gap-3">
+              <span className="kanji label border border-acid/40 bg-carbon-2 px-2 py-1 text-acid shadow-[2px_2px_0_0_rgba(199,245,66,0.35)]">
+                {year}
+              </span>
+              <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-line via-acid/40 to-transparent" />
+              <span className="font-mono text-[0.62rem] text-muted">
+                {ordered.filter((n) => n.date.startsWith(year)).length}{" "}
+                {ordered.filter((n) => n.date.startsWith(year)).length === 1
+                  ? "entry"
+                  : "entries"}
+              </span>
+            </div>
+            <ol className="mt-6 space-y-4">
+              {ordered
+                .filter((note) => note.date.startsWith(year))
+                .map((note, i) => {
+                  const slug = noteSlug(note.title);
             return (
               <li key={slug}>
                 <TiltCard intensity={4}>
@@ -196,11 +216,15 @@ export default function JournalIndexPage() {
                     aria-hidden
                     className="font-display pointer-events-none absolute -bottom-4 right-3 text-7xl font-bold leading-none text-ink/[0.04] transition-colors duration-300 group-hover:text-acid/10"
                   >
-                    {String(ordered.length - i).padStart(2, "0")}
+                    {String(
+                      ordered.filter((n) => n.date.startsWith(year)).length - i,
+                    ).padStart(2, "0")}
                   </span>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.65rem] text-muted">
                     <span className="text-acid">
-                      {String(ordered.length - i).padStart(2, "0")}
+                      {String(
+                        ordered.filter((n) => n.date.startsWith(year)).length - i,
+                      ).padStart(2, "0")}
                     </span>
                     <time dateTime={note.date}>{formatDate(note.date)}</time>
                     <span aria-hidden>/</span>
@@ -234,9 +258,11 @@ export default function JournalIndexPage() {
                 </Link>
                 </TiltCard>
               </li>
-            );
-          })}
-        </ol>
+                  );
+                })}
+            </ol>
+          </section>
+        ))}
 
         <p className="mt-12 border-t border-line pt-6 font-mono text-[0.7rem] text-muted">
           <span className="text-acid">note:</span> the journal is also available

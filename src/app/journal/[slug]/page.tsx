@@ -335,8 +335,13 @@ export default async function JournalPostPage({
                     <span className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-acid">
                       {project.name}
                     </span>
-                    <span className="label mt-1 text-muted">
-                      {project.tagline}
+                    <span className="mt-1 flex items-center gap-2">
+                      <span className="border border-line bg-carbon px-1.5 py-0.5 font-mono text-[0.58rem] text-muted transition-colors group-hover:border-acid/50 group-hover:text-acid">
+                        {project.year}
+                      </span>
+                      <span className="label truncate text-muted">
+                        {project.tagline}
+                      </span>
                     </span>
                     <span className="mt-3 inline-flex items-center gap-1 font-mono text-[0.62rem] text-muted transition-colors group-hover:text-acid">
                       open case <ArrowUpRight className="h-3 w-3" />
