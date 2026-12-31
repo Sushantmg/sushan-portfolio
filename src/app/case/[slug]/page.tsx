@@ -102,6 +102,7 @@ export default async function CasePage({
           name: "Sushan Tamang",
           url: siteUrl("/"),
         },
+        dateCreated: `${project.year}-01-01`,
         ...(programmingLanguage.length > 0 ? { programmingLanguage } : {}),
         ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
         ...(sameAs.length > 0 ? { sameAs } : {}),

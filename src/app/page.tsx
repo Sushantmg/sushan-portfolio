@@ -126,6 +126,7 @@ export default function Home() {
           url: siteUrl(`/case/${projectSlug(project.name)}`),
           keywords: project.tags.join(", "),
           author: person,
+          dateCreated: `${project.year}-01-01`,
           ...(programmingLanguage.length > 0 ? { programmingLanguage } : {}),
           ...(project.repoUrl || project.liveUrl
             ? {

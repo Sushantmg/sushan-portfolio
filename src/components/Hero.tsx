@@ -212,7 +212,7 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
   const yText = useTransform(scrollYProgress, [0, 1], [0, 60]);
-  const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
   const [photoOpen, setPhotoOpen] = useState(false);
   const photoRef = useRef<HTMLDivElement>(null);
 
