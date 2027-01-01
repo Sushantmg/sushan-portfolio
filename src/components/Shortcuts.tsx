@@ -35,7 +35,10 @@ const groups: { kanji: string; label: string; items: [string, string][] }[] = [
     kanji: "案",
     label: "in case files",
     items: [
-      [`1 – ${projects.length}`, `open case file 1–${projects.length} instantly`],
+      [
+        `1 – ${Math.min(projects.length, 9)}`,
+        `open case file 1–${Math.min(projects.length, 9)} instantly`,
+      ],
       ["← →", "previous / next case or journal entry"],
       ["esc", "close the case"],
     ],
