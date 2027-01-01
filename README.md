@@ -25,7 +25,7 @@ résumé, an in-page knowledge bot, and a keyboard-first command palette.
 | Route | Type | Notes |
 | --- | --- | --- |
 | `/` | static | The one-pager — hero, about, experience, skills, projects, journal, education & certifications, FAQ, contact |
-| `/case/[slug]` | SSG | One page per project (7), with related work and field notes. Also reachable as `#case/<slug>`, which opens the in-page modal |
+| `/case/[slug]` | SSG | One page per project (10), with related work and field notes. Also reachable as `#case/<slug>`, which opens the in-page modal |
 | `/journal/[slug]` | SSG | One page per build-log entry (4), with scroll-spy table of contents |
 | `/journal` | static | Index of every journal entry, grouped by year, with topics and reading times |
 | `/cv` | static | Print-ready résumé — "save as PDF" in the toolbar |
@@ -56,7 +56,7 @@ résumé, an in-page knowledge bot, and a keyboard-first command palette.
 - **Command palette** — ⌘K navigation, project search, and quick actions
   (copy email, open chat).
 - **Shortcuts** — `?` cheatsheet: ⌘K palette, ⌘J chat, `/` skills search,
-  `t` back to top, `c` copy email, `1–7` open case files, `←/→` navigate
+  `t` back to top, `c` copy email, `1–9` open case files, `←/→` navigate
   articles and modals, `esc` close.
 - **Sakura petals** — toggle from the sidebar (persisted); they pause in
   hidden tabs and honor reduced-motion.
