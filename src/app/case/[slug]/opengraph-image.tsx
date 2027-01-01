@@ -22,12 +22,13 @@ export default async function Image({
   }
 
   const index = projects.findIndex((p) => p.name === project.name);
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return ogCard({
-    eyebrow: `case file / 0${index + 1}`,
+    eyebrow: `case file / ${pad(index + 1)}`,
     title: project.name,
     subtitle: project.tagline,
     tags: project.tags,
-    footer: `0${index + 1} / 0${projects.length}`,
+    footer: `${pad(index + 1)} / ${pad(projects.length)}`,
   });
 }
