@@ -25,6 +25,9 @@ const projectNameKeys: Record<string, string[]> = {
   "College Management System": ["college management system", "college management"],
   FitGurkha: ["fitgurkha"],
   "Hamro Mart": ["hamro mart"],
+  "Horaa Esports": ["horaa", "horaa esports", "horaa esports site"],
+  "Quant Research Engine": ["quant", "quant research", "quant research engine", "algorithmic trading"],
+  "APU CodeStorm 2026": ["apu codestorm", "codestorm", "apu codestorm 2026", "codestorm 2026"],
 };
 
 const projectAliases: Record<string, string[]> = {
@@ -34,6 +37,9 @@ const projectAliases: Record<string, string[]> = {
   "MCP Chat & Sampling": ["model context protocol", "sampling", "anthropic", "cli"],
   "College Management System": ["cms", "academic", "university system"],
   FitGurkha: ["fitness"],
+  "Horaa Esports": ["esports", "pubg", "gaming"],
+  "Quant Research Engine": ["backtest", "momentum", "etf", "trading", "research"],
+  "APU CodeStorm 2026": ["hackathon", "event website", "university website"],
   "Hamro Mart": ["ecommerce", "e-commerce", "storefront", "vercel"],
 };
 
@@ -163,7 +169,7 @@ const intents: Intent[] = [
     keywords: ["why hire", "why should i hire", "why you", "worth hiring", "what can you bring", "best candidate", "why are you good", "sell me", "what makes you different"],
     reply: () =>
       `Three honest reasons:\n\n${list([
-        "He ships — seven projects, most of them deployed, not tutorial clones",
+        `He ships — ${projects.length} projects, most of them deployed, not tutorial clones`,
         "He works across the whole stack: React 19, Next.js, Express, Prisma, MongoDB, Supabase",
         "He pairs it with AI that actually functions — RAG pipelines, MCP tooling, LLM extraction",
       ])}\n\nBest next step: email ${profile.email} and ask for a 15-minute call.`,
