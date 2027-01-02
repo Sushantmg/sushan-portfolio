@@ -79,17 +79,17 @@ Node.js 20 with npm cache.
 ### Environment
 
 Copy `.env.example` (tracked in git — only `.env.local` / secrets are ignored)
-to `.env.local`. All three variables are optional — without
-`RESEND_API_KEY` the contact form falls back to opening a `mailto:` composer.
+to `.env.local`. All variables are optional — without `RESEND_API_KEY` the
+contact form falls back to opening a `mailto:` composer.
 
 ```bash
-RESEND_API_KEY=      # https://resend.com/api-keys
-CONTACT_TO=          # defaults to sushantmg2004@gmail.com
-CONTACT_FROM=        # defaults to onboarding@resend.dev
+RESEND_API_KEY=       # https://resend.com/api-keys
+CONTACT_TO=           # defaults to sushantmg2004@gmail.com
+CONTACT_FROM=         # defaults to onboarding@resend.dev
+NEXT_PUBLIC_SITE_URL= # canonical origin for links, OpenGraph, sitemap and RSS
 ```
 
-`NEXT_PUBLIC_SITE_URL` overrides the canonical origin used for canonical links,
-OpenGraph, the sitemap, and RSS. It defaults to the Vercel deployment.
+`NEXT_PUBLIC_SITE_URL` defaults to the Vercel deployment.
 
 ## Content
 
